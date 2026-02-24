@@ -1,0 +1,88 @@
+appId: com.unplugged.store
+---
+# Test 1- Register with Invalid Email
+# Description: Registration failed - This test verifies the system behavior when attempting to register with an invalid email format.
+# Steps:
+
+- pressKey: Home
+- swipe:
+    direction: UP
+- tapOn: "App Center"
+- waitForAnimationToEnd
+
+# Step 1: Click the "Register" button
+- tapOn: "Create an account"
+
+# Step 2: Enter username
+- tapOn: "Username*"
+- inputText: "testuser999"
+- hideKeyboard
+
+# Step 3: Enter invalid email
+- tapOn: "Email*"
+- inputText: "invalidemail.com"
+- hideKeyboard
+
+# Step 4: Scroll down to password fields
+- scroll
+
+# Step 5: Enter password
+- tapOn: "Password*"
+- inputText: "Lilach123!"
+- hideKeyboard
+
+# Step 6: Enter confirm password
+- tapOn: "Confirm password*"
+- inputText: "Lilach123!"
+- hideKeyboard
+
+# Step 7: Scroll down to view additional fields
+- scroll
+
+# Step 8: Accept Terms and Conditions
+- tapOn: "I accept the"
+
+# Step 9: Subscribe to email updates
+- tapOn: "Subscribe to Email Updates & Privacy Tips"
+
+# Step 10: Scroll and click SIGN UP button
+- scroll
+- tapOn: "SIGN UP"
+- waitForAnimationToEnd
+
+# Step 11: Verify error message for invalid email
+- assertVisible: "Please enter a valid email address"
+- tapOn: "Back"
+- tapOn: "NO THANKS"
+- tapOn: "Create an account"
+
+
+# Test 2- Register with Password that includes 7 characters
+# Description: Registration failed - This test verifies the system behavior when attempting to register with invalid password that is too short (7 characters instead of minimum 8).
+# Steps:
+
+# Step 2: Enter username
+- tapOn: "Username*"
+- inputText: "testuser123"
+- hideKeyboard
+
+# Step 3: Enter email
+- tapOn: "Email*"
+- inputText: "lilach@unplugged-systems.com"
+- hideKeyboard
+
+# Step 4: Scroll down to password fields
+- scroll
+
+# Step 5: Enter 7-character password
+- tapOn: "Password*"
+- inputText: "Lilac1!"
+- hideKeyboard
+
+# Step 11: Verify error message for invalid password length
+- assertVisible: "Invalid password format, make sure to match the minimal requirements listed below"
+
+# Navigate back
+- tapOn: "Back"
+- tapOn: "Back"
+- tapOn: "Home"

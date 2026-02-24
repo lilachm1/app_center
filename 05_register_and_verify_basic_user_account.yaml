@@ -1,0 +1,97 @@
+appId: com.unplugged.store
+---
+# Test: Register New User
+# Description: Registers a new user with random username (tstupl + random number). 
+# This test verifies that a new user can successfully register by entering their 
+# credentials and submitting the registration form, then automatically login and 
+# verify all the elements for a basic user account.
+# Steps:
+# * Open the app and navigate to the registration screen
+# * Enter random username, email, and password
+# * Accept terms and subscribe to email updates
+# * Complete registration
+# * Verify automatic login
+# * Verify all account elements for a basic user
+# * Logout successfully
+
+- pressKey: Home
+- swipe:
+    direction: UP
+- tapOn: "App Center"
+- waitForAnimationToEnd
+
+# Step 1: Register new user with random username
+- tapOn: "Create an account"
+- tapOn: "Username*"
+- inputText: "tstupl${Math.floor(Math.random() * 100000)}"
+- hideKeyboard
+- tapOn: "Email*"
+- inputText: "lilach@unplugged.com"
+- scroll
+- tapOn: "Password*"
+- inputText: "Lilach123!"
+- tapOn: "Confirm password*"
+- inputText: "Lilach123!"
+- hideKeyboard
+- scroll
+- tapOn: "I accept the"
+
+# Verify Term and Conditions link
+# - tapOn: "Term and Conditions"
+# - waitForAnimationToEnd
+# - assertVisible: "End User License Agreement"
+# - tapOn: "Back"
+- tapOn: "Subscribe to Email Updates & Privacy Tips"
+- scroll
+- tapOn: "SIGN UP"
+- waitForAnimationToEnd
+- assertVisible: "Registration Completed"
+- assertVisible: "Your UP Messenger display name is: tstupl\\d+. You can always change your display name in the UP Messenger settings."
+- tapOn: "OK"
+- tapOn: "NO THANKS"
+- tapOn: "Password"
+- inputText: "Lilach123!"
+
+# Step 4: Submit the login credentials by tapping the blue checkmark on keyboard
+- tapOn:
+    point: "90%,88%"
+- tapOn:
+    text: "LOGIN"
+    index: 1
+- tapOn: "NO THANKS"
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- tapOn: "Manage UP Account"
+
+# Verify basic user screen
+- assertVisible: "UP Account"
+- assertVisible:
+    text: "tstupl\\d+"
+    index: 0
+- assertVisible:
+    text: "tstupl\\d+"
+    index: 1
+- assertVisible: "UP Suite"
+- assertVisible: "Subscription Plan: Basic"
+- assertVisible:
+    id: "com.unplugged.store:id/promotion_iv"
+- assertVisible: "Upgrade to Premium"
+- assertVisible: "$12.99/mo or 129.99/year. Cancel anytime"
+- swipe:
+    direction: UP
+- assertVisible: "Change Password"
+- assertVisible: "Cloud Settings"
+- assertVisible: "Deactivate your account"
+
+# Performing logout
+- tapOn: "Logout"
+- waitForAnimationToEnd
+- assertVisible: "Logout Account"
+- assertVisible: "Are you sure you want to log out? Logging out will sign you out from all apps in the Unplugged suite."
+- tapOn: "CANCEL"
+- tapOn: "Logout"
+- waitForAnimationToEnd
+- tapOn: "LOGOUT"
+- waitForAnimationToEnd
+- tapOn: "Home"
+- tapOn: "Back"

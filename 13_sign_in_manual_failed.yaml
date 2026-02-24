@@ -1,0 +1,49 @@
+appId: com.unplugged.store
+
+# Test: Account Manager - Sign in Manual Failed
+# Description: This test verifies the application's behavior when attempting to sign in with incorrect credentials.
+# It ensures that the app properly handles invalid login attempts and displays appropriate error messages.
+# Steps:
+# 1. Open the app and navigate to the sign in screen
+# 2. Enter invalid username (tstup.clt7xycpz4) in the username field
+# 3. Enter incorrect password (ty534) in the password field
+# 4. Tap the "LOGIN" button to attempt sign in
+# 5. Verify error message is displayed
+# 6. Navigate back to the previous screen by tapping the "Back" button
+
+---
+
+# Step 1: Navigate to sign in screen
+- pressKey: Home
+- swipe:
+    direction: UP
+- tapOn: "App Center"
+- waitForAnimationToEnd
+
+# Step 2: Enter invalid username
+- tapOn: "Login"
+- tapOn: "Username"
+- inputText: "tstup.clt7xycpz4"
+- hideKeyboard
+
+# Step 3: Enter incorrect password
+- tapOn: "Password"
+- inputText: "ty534"
+- hideKeyboard
+
+# Step 4: Attempt to sign in
+- tapOn:
+    text: "LOGIN"
+    index: 1
+- waitForAnimationToEnd
+
+# Step 5: Verify error message is displayed
+- extendedWaitUntil:
+    visible: "Please re-check your username and password."
+    timeout: 10000
+
+# Step 6: Navigate back
+- tapOn: "Back"
+- waitForAnimationToEnd
+- tapOn: "Home"
+- tapOn: "Back"

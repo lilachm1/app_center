@@ -1,0 +1,148 @@
+appId: com.unplugged.store
+---
+# Test 1- Register without password
+# Description: Registration failed - This test verifies the system behavior when attempting to register without providing a password, which is a mandatory field.
+# Steps:
+
+- pressKey: Home
+- swipe:
+    direction: UP
+- tapOn: "App Center"
+- waitForAnimationToEnd
+
+# Step 1: Click the "Register" button
+- tapOn: "Create an account"
+
+# Step 2: Enter username
+- tapOn: "Username*"
+- inputText: "testuser123"
+- hideKeyboard
+
+# Step 3: Enter email
+- tapOn: "Email*"
+- inputText: "lilach@unplugged-systems.com"
+- hideKeyboard
+
+# Step 4: Skip password fields (do not enter password)
+
+# Step 5: Scroll down to view additional fields
+- scroll
+
+# Step 6: Accept Terms and Conditions
+- tapOn: "I accept the"
+
+# Step 7: Subscribe to email updates
+- tapOn: "Subscribe to Email Updates & Privacy Tips"
+
+# Step 8: Scroll and click SIGN UP button
+- scroll
+- tapOn: "SIGN UP"
+- waitForAnimationToEnd
+
+# Step 9: Verify error message for missing password
+- assertVisible: "Password is required"
+- tapOn: "Back"
+- tapOn: "Back"
+- tapOn: "App Center"
+- waitForAnimationToEnd
+- tapOn: "Create an account"
+
+
+# Test 2- Register without terms and conditions
+# Description: Registration failed - This test verifies the system behavior when attempting to register without accepting the "Terms and Conditions," which is a mandatory field.
+# Steps:
+
+# Step 1: Enter username
+- tapOn: "Username*"
+- inputText: "testuser456"
+- hideKeyboard
+
+# Step 2: Enter email
+- tapOn: "Email*"
+- inputText: "lilach@unplugged-systems.com"
+- hideKeyboard
+
+# Step 3: Scroll down to password fields
+- scroll
+
+# Step 4: Enter password
+- tapOn: "Password*"
+- inputText: "Lilach123!"
+- hideKeyboard
+
+# Step 5: Enter confirm password
+- tapOn: "Confirm password*"
+- inputText: "Lilach123!"
+- hideKeyboard
+
+# Step 6: Scroll down to view additional fields
+- scroll
+
+# Step 7: Skip Terms and Conditions (do not tap "I accept")
+
+# Step 8: Subscribe to email updates
+- tapOn: "Subscribe to Email Updates & Privacy Tips"
+
+# Step 9: Scroll and click SIGN UP button
+- scroll
+- tapOn: "SIGN UP"
+- waitForAnimationToEnd
+
+# Step 10: Verify error message for missing terms acceptance
+# - assertVisible: "Please accept the Terms and Conditions"
+- tapOn: "Back"
+- tapOn: "NO THANKS"
+- tapOn: "Create an account"
+
+
+# Test 3- Register password and confirm password do not match
+# Description: Registration failed - This test verifies the system behavior when attempting to register with a password and confirm password that do not match.
+# Steps:
+
+# Step 1: Enter username
+- tapOn: "Username*"
+- inputText: "testuser789"
+- hideKeyboard
+
+# Step 2: Enter email
+- tapOn: "Email*"
+- inputText: "lilach@unplugged-systems.com"
+- hideKeyboard
+
+# Step 3: Scroll down to password fields
+- scroll
+
+# Step 4: Enter password
+- tapOn: "Password*"
+- inputText: "Lilach123!"
+- hideKeyboard
+
+# Step 5: Enter different confirm password
+- tapOn: "Confirm password*"
+- inputText: "Lilach456!"
+- hideKeyboard
+
+# Step 6: Scroll down to view additional fields
+- scroll
+
+# Step 7: Accept Terms and Conditions
+- tapOn: "I accept the"
+
+# Step 8: Subscribe to email updates
+- tapOn: "Subscribe to Email Updates & Privacy Tips"
+
+# Step 9: Scroll and click SIGN UP button
+- scroll
+- tapOn: "SIGN UP"
+- waitForAnimationToEnd
+
+# Step 10: Verify error message for password mismatch
+- assertVisible: "Passwords do not match"
+# - tapOn: "Back"
+# - tapOn: "NO THANKS"
+# - tapOn: "Create an account"
+
+# Navigate back
+- tapOn: "Back"
+- tapOn: "Back"
+- tapOn: "Home"

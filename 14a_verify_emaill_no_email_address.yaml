@@ -1,0 +1,85 @@
+appId: com.unplugged.store
+
+# Test: Account Manager - No Email Address Added
+# Description: This test verifies that the app correctly displays a "No Email Address Added" popup
+# when a user who doesn't have an email address attempts to access Email Settings.
+# Steps:
+# 1. Open the app and navigate to the login screen
+# 2. Log in with a user who doesn't have an email (username: aa2213, password: Lilach123!)
+# 3. Navigate to the account page
+# 4. Click "Email Settings"
+# 5. Verify that "No Email Address Added" popup appears
+# 6. Close the popup and navigate back
+
+---
+
+# Step 1: Navigate to login screen
+- pressKey: Home
+- swipe:
+    direction: UP
+- tapOn: "App Center"
+- waitForAnimationToEnd
+- tapOn: "Login"
+
+# Step 2: Log in with user without email
+- tapOn: "Username"
+- eraseText
+- inputText: "aa2213"
+- hideKeyboard
+- tapOn: "Password"
+- eraseText
+- inputText: "Lilach123!"
+- hideKeyboard
+- tapOn:
+    text: "LOGIN"
+    index: 1
+- waitForAnimationToEnd
+
+# Handle any post-login popups (optional - may not always appear)
+- tapOn:
+    text: "NO THANKS"
+    optional: true
+- waitForAnimationToEnd
+
+# Step 3: Navigate to account page
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- tapOn: "Manage UP Account"
+- waitForAnimationToEnd
+
+# Step 4: Verify account page is displayed
+- assertVisible: "UP Account"
+
+# Step 5: Navigate to Email Settings
+- tapOn: "Email Settings"
+- waitForAnimationToEnd
+
+# Step 6: Verify Email Settings screen elements
+- assertVisible: "Email Settings"
+- assertVisible: "No Email Address Added"
+- assertVisible: "Adding an email helps secure your account and enables password recovery features. Optional but recommended."
+- assertVisible: "Set an Email"
+
+# Step 7: Tap Verify Email and wait for error message
+- tapOn: "Verify Email"
+- extendedWaitUntil:
+    visible: "Invalid email format."
+    timeout: 5000
+
+# Navigate back and scroll
+- tapOn: "Back"
+- swipe:
+    direction: UP
+
+# Step 8: Logout
+- tapOn: "Logout"
+- waitForAnimationToEnd
+- assertVisible: "Logout Account"
+- assertVisible: "Are you sure you want to log out? Logging out will sign you out from all apps in the Unplugged suite."
+- tapOn: "CANCEL"
+- tapOn: "Logout"
+- waitForAnimationToEnd
+- tapOn: "LOGOUT"
+- waitForAnimationToEnd
+- tapOn: "Home"
+- tapOn: "Back"

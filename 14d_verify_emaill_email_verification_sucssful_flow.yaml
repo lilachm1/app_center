@@ -1,0 +1,137 @@
+appId: com.unplugged.store
+
+# Test: Account Manager - Email Verification Error Handling
+# Description: Test PIN entry with invalid code and verify error message
+# 1. Register new user
+# 2. Navigate to Email Settings
+# 3. Enter invalid PIN code
+# 4. Verify error message
+# 5. Logout
+
+---
+
+# Step 1: Navigate to App Center
+- pressKey: Home
+- swipe:
+    direction: UP
+- tapOn: "App Center"
+- waitForAnimationToEnd
+
+# Step 2: Start registration
+- tapOn: "Create an account"
+- waitForAnimationToEnd
+
+# Step 3: Fill registration form
+- tapOn: "Username*"
+- inputText: "tstupl${Math.floor(Math.random() * 100000)}"
+- hideKeyboard
+- tapOn: "Email*"
+- inputText: "lilach@unplugged.com"
+- scroll
+- tapOn: "Password*"
+- inputText: "Lilach123!"
+- tapOn: "Confirm password*"
+- inputText: "Lilach123!"
+- hideKeyboard
+- scroll
+- tapOn: "I accept the"
+- tapOn: "Subscribe to Email Updates & Privacy Tips"
+- scroll
+- tapOn: "SIGN UP"
+- waitForAnimationToEnd
+
+# Step 4: Verify registration completed
+- assertVisible: "Registration Completed"
+- assertVisible: "Your UP Messenger display name is: tstupl\\d+. You can always change your display name in the UP Messenger settings."
+- tapOn: "OK"
+- tapOn: "NO THANKS"
+
+# Step 5: Login after registration
+- tapOn: "Password"
+- inputText: "Lilach123!"
+- tapOn:
+    point: "90%,88%"
+- tapOn:
+    text: "LOGIN"
+    index: 1
+- waitForAnimationToEnd
+- tapOn: "NO THANKS"
+
+# Step 6: Dismiss any notifications and navigate to account screen
+- swipe:
+    start: "90%,15%"
+    end: "10%,15%"
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- waitForAnimationToEnd
+- tapOn: "Manage UP Account"
+- waitForAnimationToEnd
+
+# Step 7: Verify account page and go to Email Settings
+- assertVisible: "UP Account"
+- tapOn: "Email Settings"
+- waitForAnimationToEnd
+
+# Step 8: Verify Email Settings screen elements
+- assertVisible: "Email Settings"
+- assertVisible: "Email Not Verified"
+- assertVisible: "Update your Email"
+- assertVisible: "lilach@unplugged.com"
+- assertVisible: "Verify Email"
+
+# Step 9: Tap Verify Email
+- tapOn: "Verify Email"
+- waitForAnimationToEnd
+
+# Step 10: Verify Enter Password popup and enter password
+- assertVisible: "Enter Password"
+- assertVisible: "Please enter your password to verify your email"
+- tapOn: "Password"
+- inputText: "Lilach123!"
+- tapOn: "Verify"
+- waitForAnimationToEnd
+
+# Step 11: Verify the PIN entry screen
+- waitForAnimationToEnd
+- assertVisible: "Verify Email"
+- assertVisible: "Check your Inbox at"
+- assertVisible: "lilach@unplugged.com"
+
+# Step 12: Enter WRONG code
+- tapOn:
+    point: "17%,42%"
+- inputText: "123456"
+- waitForAnimationToEnd
+
+# Step 13: Tap Verify My Email with wrong code
+- tapOn: "Verify My Email"
+- waitForAnimationToEnd
+
+# Step 14: Verify error message
+- assertVisible: "Your PIN code has expired"
+- assertVisible: "Dismiss"
+- assertVisible: "Resend"
+
+# Step 15: Dismiss error and go back
+- tapOn: "Dismiss"
+- waitForAnimationToEnd
+- tapOn: "Back"
+- waitForAnimationToEnd
+- tapOn: "Back"
+- waitForAnimationToEnd
+
+# Step 16: Scroll down to Logout
+- swipe:
+    direction: UP
+- swipe:
+    direction: UP
+
+# Step 17: Logout
+- tapOn: "Logout"
+- waitForAnimationToEnd
+- assertVisible: "Logout Account"
+- assertVisible: "Are you sure you want to log out? Logging out will sign you out from all apps in the Unplugged suite."
+- tapOn: "LOGOUT"
+- waitForAnimationToEnd
+- tapOn: "Home"
+- tapOn: "Back"

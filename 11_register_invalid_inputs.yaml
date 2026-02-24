@@ -1,0 +1,122 @@
+appId: com.unplugged.store
+---
+# Test 1- Register Invalid Username with Special Character
+# Description: This test verifies the system behavior when attempting to register with invalid inputs.
+# The test confirms that proper validation and error messages are displayed for usernames containing invalid characters.
+# Steps:
+# 1. Click the "Register" button on the main screen
+# 2. Enter invalid username: "test#" (contains invalid character)
+# 3. Verify the error message: "Allowed symbols are 'a-z 0-9' and '.-_='"
+
+- pressKey: Home
+- swipe:
+    direction: UP
+- tapOn: "App Center"
+- waitForAnimationToEnd
+
+# Step 1: Click the "Register" button
+- tapOn: "Create an account"
+
+# Step 2: Enter invalid username with special character
+- tapOn: "Username*"
+- inputText: "test#"
+- hideKeyboard
+
+# Step 3: Verify error message for invalid username
+- assertVisible: "Allowed symbols are 'a–z 0–9' and '.-_='"
+- tapOn: "Back"
+- tapOn: "Back"
+- tapOn: "App Center"
+- waitForAnimationToEnd
+- tapOn: "Create an account"
+
+# Test 2- Reregister exist username
+# Description: Registration failed - This test verifies the system behavior when attempting to register with a username that already exists.
+# Steps:
+
+- tapOn: "Username*"
+- eraseText
+- inputText: "ty710"
+- hideKeyboard
+- tapOn: "Email*"
+- inputText: "lilach@unplugged-systems.com"
+- hideKeyboard
+
+# Scroll down to password fields
+- scroll
+
+# Enter password
+- tapOn: "Password*"
+- inputText: "Lilach123!"
+- hideKeyboard
+
+# Enter confirm password
+- tapOn: "Confirm password*"
+- inputText: "Lilach123!"
+- hideKeyboard
+
+# Scroll down to view additional fields
+- scroll
+
+# Accept Terms and Conditions
+- tapOn: "I accept the"
+
+# Subscribe to email updates
+- tapOn: "Subscribe to Email Updates & Privacy Tips"
+
+# Scroll and click SIGN UP button
+- scroll
+- tapOn: "SIGN UP"
+- waitForAnimationToEnd
+- tapOn: "Back"
+- tapOn: "NO THANKS"
+- tapOn: "Create an account"
+
+# # Navigate back after registration attempt
+# - tapOn: "Navigate up"
+
+# Test 3- Register without email
+# Description: This test verifies the system behavior when attempting to register without providing an email address, which is a mandatory field.
+# Steps:
+
+# Step 1: Enter username
+- tapOn: "Username*"
+- inputText: "testuser123"
+- hideKeyboard
+
+# Step 2: Skip email field (do not enter email)
+
+# Step 3: Scroll down to password fields
+- scroll
+
+# Step 4: Enter password
+- tapOn: "Password*"
+- inputText: "Lilach123!"
+- hideKeyboard
+
+# Step 5: Enter confirm password
+- tapOn: "Confirm password*"
+- inputText: "Lilach123!"
+- hideKeyboard
+
+# Step 6: Scroll down to view additional fields
+- scroll
+
+# Step 7: Accept Terms and Conditions
+- tapOn: "I accept the"
+
+# Step 8: Subscribe to email updates
+- tapOn: "Subscribe to Email Updates & Privacy Tips"
+
+# Step 9: Scroll and click SIGN UP button
+- scroll
+- tapOn: "SIGN UP"
+- waitForAnimationToEnd
+
+# Step 10: Verify error message for missing email
+- assertVisible: "Email is required"
+- tapOn: "Back"
+- tapOn: "Back"
+- tapOn: "Home"
+- tapOn: "Back"
+

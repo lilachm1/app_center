@@ -1,0 +1,125 @@
+appId: com.unplugged.store
+---
+# Test: Failed Subscription
+# Description: Registers a new user with random username (tstupl + random number).
+# Sign in with a basic user that didn't use the 14-day free trial.
+# This test verifies the handling of invalid or missing coupon codes during the subscription process, ensuring proper error messages are displayed.
+#
+# Test Steps:
+# 1. Register a new user and sign in
+# 2. Verify basic user screen
+# 3. Click "Upgrade to Premium" - redirects to subscription page
+# 4. Open the coupon section and enter an invalid coupon code (l23e)
+# 5. Click "Apply" and verify the error message:
+#    "It looks like the coupon code you've entered is invalid or has already been redeemed. Please check and make sure you are using the correct coupon code."
+# 6. Verify the "Continue" button is labeled as "UNAVAILABLE"
+# 7. Clear the coupon field and click "Apply" without entering a code
+# 8. Verify the error message: "Please fill required information."
+# 9. Verify the coupon section title is "Add your coupon"
+
+- pressKey: Home
+- swipe:
+    direction: UP
+- tapOn: "App Center"
+- waitForAnimationToEnd
+
+# Step 1: Register new user with random username
+- tapOn: "Create an account"
+- tapOn: "Username*"
+- inputText: "tstupl${Math.floor(Math.random() * 100000)}"
+- hideKeyboard
+- tapOn: "Email*"
+- inputText: "lilach@unplugged.com"
+- scroll
+- tapOn: "Password*"
+- inputText: "Lilach123!"
+- tapOn: "Confirm password*"
+- inputText: "Lilach123!"
+- hideKeyboard
+- scroll
+- tapOn: "I accept the"
+
+# Verify Term and Conditions link
+# - tapOn: "Term and Conditions"
+# - waitForAnimationToEnd
+# - assertVisible: "End User License Agreement"
+# - tapOn: "Back"
+- tapOn: "Subscribe to Email Updates & Privacy Tips"
+- scroll
+- tapOn: "SIGN UP"
+- waitForAnimationToEnd
+- assertVisible: "Registration Completed"
+- tapOn: "OK"
+- tapOn: "NO THANKS"
+- tapOn: "Password"
+- inputText: "Lilach123!"
+
+# Step 4: Submit the login credentials by tapping the blue checkmark on keyboard
+- tapOn:
+    point: "90%,88%"
+- tapOn:
+    text: "LOGIN"
+    index: 1
+- tapOn: "NO THANKS"
+
+# Navigate to account screen
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- tapOn: "Manage UP Account"
+- waitForAnimationToEnd
+
+# Verify basic user screen
+- assertVisible: "UP Account"
+- assertVisible: "Subscription Plan: Basic"
+- assertVisible:
+    id: "com.unplugged.store:id/promotion_iv"
+- assertVisible: "Upgrade to Premium"
+- assertVisible: "$12.99/mo or 129.99/year. Cancel anytime"
+- swipe:
+    direction: UP
+- assertVisible: "Change Password"
+- swipe:
+    direction: UP
+- assertVisible: "Cloud Settings"
+- assertVisible: "Deactivate your account"
+
+# Step: Test invalid coupon code
+- tapOn: "Upgrade to Premium"
+- waitForAnimationToEnd
+# - assertVisible: "Subscription"
+# - assertVisible: "Trial 14 days - $0.0"
+- tapOn: "UP2025"
+- eraseText
+- inputText: "l23e"
+
+# Step 5: Click Apply and verify error message for invalid coupon
+- tapOn: "APPLY"
+- waitForAnimationToEnd
+- assertVisible: "It looks like the coupon code you've entered is invalid or has already been redeemed. Please check and make sure you are using the correct coupon code."
+
+# Step 6: Clear coupon field and test again
+- tapOn: "Coupon Code"
+- eraseText
+- tapOn: "APPLY"
+- assertVisible: "Please fill required information"
+- tapOn: "Continue with FREE Basic Plan"
+- waitForAnimationToEnd
+- swipe:
+    direction: UP
+
+# Continue with logout
+- tapOn: "Logout"
+- waitForAnimationToEnd
+
+# Logout popup verification
+- assertVisible: "Logout Account"
+- assertVisible: "Are you sure you want to log out? Logging out will sign you out from all apps in the Unplugged suite."
+- tapOn: "CANCEL"
+- tapOn: "Logout"
+- waitForAnimationToEnd
+- tapOn: "LOGOUT"
+- waitForAnimationToEnd
+
+# Return to home
+- tapOn: "Home"
+- tapOn: "Back"
