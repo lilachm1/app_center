@@ -37,6 +37,20 @@ appId: com.unplugged.store
 - tapOn: "NO THANKS"
 
 # Navigate to account screen
+- runFlow:
+    when:
+      notVisible:
+        id: "com.unplugged.store:id/user_avatar_iv"
+    commands:
+      - swipe:
+          start: "50%,15%"
+          end: "50%,5%"
+      - swipe:
+          start: "50%,15%"
+          end: "50%,5%"
+      - swipe:
+          start: "50%,15%"
+          end: "50%,5%"
 - tapOn:
     id: "com.unplugged.store:id/user_avatar_iv"
 - tapOn: "Manage UP Account"

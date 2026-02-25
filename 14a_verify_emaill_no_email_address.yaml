@@ -5,7 +5,7 @@ appId: com.unplugged.store
 # when a user who doesn't have an email address attempts to access Email Settings.
 # Steps:
 # 1. Open the app and navigate to the login screen
-# 2. Log in with a user who doesn't have an email (username: aa2213, password: Lilach123!)
+# 2. Log in with a user who doesn't have an email (username: tstupl589, password: Lilach123!)
 # 3. Navigate to the account page
 # 4. Click "Email Settings"
 # 5. Verify that "No Email Address Added" popup appears
@@ -24,7 +24,7 @@ appId: com.unplugged.store
 # Step 2: Log in with user without email
 - tapOn: "Username"
 - eraseText
-- inputText: "aa2213"
+- inputText: "tstupl589"
 - hideKeyboard
 - tapOn: "Password"
 - eraseText
@@ -42,6 +42,20 @@ appId: com.unplugged.store
 - waitForAnimationToEnd
 
 # Step 3: Navigate to account page
+- runFlow:
+    when:
+      notVisible:
+        id: "com.unplugged.store:id/user_avatar_iv"
+    commands:
+      - swipe:
+          start: "50%,15%"
+          end: "50%,5%"
+      - swipe:
+          start: "50%,15%"
+          end: "50%,5%"
+      - swipe:
+          start: "50%,15%"
+          end: "50%,5%"
 - tapOn:
     id: "com.unplugged.store:id/user_avatar_iv"
 - tapOn: "Manage UP Account"

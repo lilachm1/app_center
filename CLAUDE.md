@@ -114,6 +114,8 @@
     - Fixed: Added eraseText before username/password input
     - Fixed: Added account navigation after login (avatar tap + Manage UP Account)
     - Fixed: Changed username to tstupl562
+22. **14a_verify_emaill_no_email_address.yaml** - Login user without email, verify "No Email Address Added" popup (PASSED)
+    - Fixed: Changed username to tstupl589
 
 ## Key Patterns Established
 
@@ -127,10 +129,26 @@
 ### After Login - Navigate to Account
 ```yaml
 - tapOn: "NO THANKS"
+- runFlow:
+    when:
+      notVisible:
+        id: "com.unplugged.store:id/user_avatar_iv"
+    commands:
+      - swipe:
+          start: "50%,15%"
+          end: "50%,5%"
+      - swipe:
+          start: "50%,15%"
+          end: "50%,5%"
+      - swipe:
+          start: "50%,15%"
+          end: "50%,5%"
 - tapOn:
     id: "com.unplugged.store:id/user_avatar_iv"
 - tapOn: "Manage UP Account"
 ```
+
+**Note:** The `runFlow` with `notVisible` condition handles app notifications that may appear and block the avatar element. It swipes up from the notification area (50%,15% to 50%,5%) up to 3 times to dismiss notifications before tapping the avatar.
 
 ### Username Regex (for dynamic usernames)
 ```yaml
@@ -174,6 +192,7 @@
 ## Test Credentials
 - **Basic User:** Random username (tstupl + random number), email: lilach@unplugged.com, password: Lilach123!
 - **Premium User:** tstupl565, password: Lilach123!
+- **User without email (14a test):** tstupl589, password: Lilach123!
 
 ## Run Commands
 ```bash

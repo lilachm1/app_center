@@ -57,10 +57,21 @@ appId: com.unplugged.store
 - waitForAnimationToEnd
 - tapOn: "NO THANKS"
 
-# Step 6: Dismiss any notifications and navigate to account screen
-- swipe:
-    start: "90%,15%"
-    end: "10%,15%"
+# Step 6: Navigate to account screen
+- runFlow:
+    when:
+      notVisible:
+        id: "com.unplugged.store:id/user_avatar_iv"
+    commands:
+      - swipe:
+          start: "50%,15%"
+          end: "50%,5%"
+      - swipe:
+          start: "50%,15%"
+          end: "50%,5%"
+      - swipe:
+          start: "50%,15%"
+          end: "50%,5%"
 - tapOn:
     id: "com.unplugged.store:id/user_avatar_iv"
 - waitForAnimationToEnd
