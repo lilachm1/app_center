@@ -1,0 +1,127 @@
+appId: com.unplugged.store
+---
+# Test: Edit Display Name
+# Description: This test verifies that a user can edit their display name,
+# use Revert Changes to undo edits, and Save Changes to persist edits.
+# Steps:
+# 1. Login with user tstupl565
+# 2. Navigate to Manage UP Account
+# 3. Open Edit Profile and verify display name "tstupl565"
+# 4. Add "34" to display name, save changes, verify "tstupl56534"
+# 5. Go back and verify name persisted, re-open edit profile
+# 6. Delete "34", use Revert Changes to restore, verify revert works
+# 7. Delete "34" again, Save Changes, verify name is "tstupl565"
+# 8. Logout
+
+- swipe:
+    direction: UP
+- tapOn: "App Center"
+
+# Step 1: Click the "Login" button on the main screen
+- tapOn: "Login"
+
+# Verify login screen
+- assertVisible: "Enter your username and password"
+
+# Step 2: Enter the username in the username field
+- tapOn: "Username"
+- inputText: "tstupl565"
+
+# Step 3: Enter the password in the password field
+- tapOn: "Password"
+- inputText: "Lilach123!"
+
+# Step 4: Submit the login credentials by tapping the blue checkmark on keyboard
+- tapOn:
+    point: "90%,88%"
+- tapOn:
+    text: "LOGIN"
+    index: 1
+- tapOn: "NO THANKS"
+- runFlow:
+    when:
+      notVisible:
+        id: "com.unplugged.store:id/user_avatar_iv"
+    commands:
+      - swipe:
+          start: "50%,15%"
+          end: "50%,5%"
+      - swipe:
+          start: "50%,15%"
+          end: "50%,5%"
+      - swipe:
+          start: "50%,15%"
+          end: "50%,5%"
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- tapOn: "Manage UP Account"
+
+# Edit display name
+- tapOn:
+    id: "com.unplugged.store:id/edit_account_iv"
+- assertVisible: "Edit your profile"
+- assertVisible: "Edit Display Name"
+- assertVisible: "tstupl565"
+- tapOn:
+    point: "50%,64%"
+- inputText: "34"
+- tapOn:
+    point: "50%,30%"
+- hideKeyboard
+- scroll
+- tapOn: "Save Changes"
+- waitForAnimationToEnd
+- assertVisible: "tstupl56534"
+
+# Step 5: Go back and verify name persisted
+- tapOn: "Back"
+- waitForAnimationToEnd
+- assertVisible: "tstupl56534"
+
+# Step 6: Re-open edit profile, delete "34", test Revert Changes
+- tapOn:
+    id: "com.unplugged.store:id/edit_account_iv"
+- tapOn:
+    point: "90%,64%"
+- pressKey: BACKSPACE
+- pressKey: BACKSPACE
+- tapOn:
+    point: "50%,30%"
+- hideKeyboard
+- scroll
+- tapOn: "Revert Changes"
+- waitForAnimationToEnd
+
+# Step 7: Delete "34" again and Save Changes
+- tapOn:
+    point: "50%,64%"
+- tapOn:
+    point: "90%,64%"
+- pressKey: BACKSPACE
+- pressKey: BACKSPACE
+- tapOn:
+    point: "50%,30%"
+- hideKeyboard
+- scroll
+- tapOn: "Save Changes"
+- waitForAnimationToEnd
+- assertVisible: "tstupl565"
+
+# Step 8: Go back and logout
+- tapOn: "Back"
+- waitForAnimationToEnd
+- swipe:
+    direction: UP
+
+- tapOn: "Logout"
+
+# Logout popup verification
+- assertVisible: "Logout Account"
+- assertVisible: "Are you sure you want to log out? Logging out will sign you out from all apps in the Unplugged suite."
+- tapOn: "LOGOUT"
+
+
+# Wait for logout to complete
+- waitForAnimationToEnd
+- tapOn: "Home"
+- tapOn: "Back"

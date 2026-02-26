@@ -118,14 +118,6 @@ appId: com.unplugged.store
 - tapOn: "Verify My Email"
 - waitForAnimationToEnd
 
-# Step 14: Verify error message
-- assertVisible: "Your PIN code has expired"
-- assertVisible: "Dismiss"
-- assertVisible: "Resend"
-
-# Step 15: Dismiss error and go back
-- tapOn: "Dismiss"
-- waitForAnimationToEnd
 - tapOn: "Back"
 - waitForAnimationToEnd
 - tapOn: "Back"

@@ -85,6 +85,8 @@ appId: com.unplugged.store
 - waitForAnimationToEnd
 - assertVisible: "Checkout"
 - assertVisible: "Subscribe to UP App Suite"
+- tapOn: "US USD"
+- waitForAnimationToEnd
 - assertVisible: "$12.99"
 - assertVisible: "per month"
 - tapOn: "Navigate up"
@@ -94,6 +96,8 @@ appId: com.unplugged.store
 - waitForAnimationToEnd
 - assertVisible: "Checkout"
 - assertVisible: "Subscribe to UP App Suite"
+- tapOn: "US USD"
+- waitForAnimationToEnd
 - assertVisible: "$129.99"
 - assertVisible: "per year"
 - tapOn: "Navigate up"
@@ -113,6 +117,8 @@ appId: com.unplugged.store
 - waitForAnimationToEnd
 - assertVisible: "Checkout"
 - assertVisible: "Subscribe to UP App Suite"
+- tapOn: "US USD"
+- waitForAnimationToEnd
 - assertVisible: "$9.90"
 - assertVisible: "per month"
 - tapOn: "Navigate up"
@@ -123,6 +129,8 @@ appId: com.unplugged.store
 - tapOn: "PAY WITH CREDIT CARD"
 - waitForAnimationToEnd
 - assertVisible: "Checkout"
+- tapOn: "US USD"
+- waitForAnimationToEnd
 - assertVisible: "Subscribe to UP App Suite"
 - assertVisible: "$99.99"
 - assertVisible: "per year"
@@ -143,6 +151,8 @@ appId: com.unplugged.store
 - waitForAnimationToEnd
 - assertVisible: "Checkout"
 - assertVisible: "Subscribe to UP App Suite"
+- tapOn: "US USD"
+- waitForAnimationToEnd
 - assertVisible: "$9.90"
 - assertVisible: "per month"
 - tapOn: "Navigate up"
@@ -153,6 +163,8 @@ appId: com.unplugged.store
 - tapOn: "PAY WITH CREDIT CARD"
 - waitForAnimationToEnd
 - assertVisible: "Checkout"
+- tapOn: "US USD"
+- waitForAnimationToEnd
 - assertVisible: "Subscribe to UP App Suite"
 - assertVisible: "$99.99"
 - assertVisible: "per year"

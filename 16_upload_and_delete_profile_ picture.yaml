@@ -1,0 +1,137 @@
+appId: com.unplugged.store
+---
+# Test: Upload and Delete Profile Picture
+# Description: This test verifies that a user can upload a profile picture,
+# use Revert Changes to undo upload, Save Changes to persist, and delete the picture.
+# Steps:
+# 1. Login with user tstupl565
+# 2. Navigate to Manage UP Account
+# 3. Open Edit Profile
+# 4. Upload image, verify it appears, test Revert Changes
+# 5. Upload image again and Save Changes
+# 6. Go back and verify photo persisted
+# 7. Re-open edit, delete photo (cancel first, then confirm)
+# 8. Verify photo removed
+# 9. Logout
+
+- swipe:
+    direction: UP
+- tapOn: "App Center"
+
+# Step 1: Click the "Login" button on the main screen
+- tapOn: "Login"
+
+# Verify login screen
+- assertVisible: "Enter your username and password"
+
+# Step 2: Enter the username in the username field
+- tapOn: "Username"
+- inputText: "tstupl565"
+
+# Step 3: Enter the password in the password field
+- tapOn: "Password"
+- inputText: "Lilach123!"
+
+# Step 4: Submit the login credentials by tapping the blue checkmark on keyboard
+- tapOn:
+    point: "90%,88%"
+- tapOn:
+    text: "LOGIN"
+    index: 1
+- tapOn: "NO THANKS"
+- runFlow:
+    when:
+      notVisible:
+        id: "com.unplugged.store:id/user_avatar_iv"
+    commands:
+      - swipe:
+          start: "50%,15%"
+          end: "50%,5%"
+      - swipe:
+          start: "50%,15%"
+          end: "50%,5%"
+      - swipe:
+          start: "50%,15%"
+          end: "50%,5%"
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- tapOn: "Manage UP Account"
+
+# Upload profile picture
+- tapOn:
+    id: "com.unplugged.store:id/edit_account_iv"
+- assertVisible: "Edit your profile"
+- assertVisible: "Edit Display Name"
+- assertVisible: "tstupl565"
+
+# Upload image and test Revert Changes
+- tapOn: "Upload image from device button"
+- waitForAnimationToEnd
+- tapOn:
+    point: "16%,36%"
+- waitForAnimationToEnd
+
+# Verify photo is present
+- assertVisible:
+    id: "com.unplugged.store:id/account_avatar_iv"
+
+# Test Revert Changes - should remove the uploaded photo
+- tapOn: "Revert Changes"
+- waitForAnimationToEnd
+
+# Upload image again and Save
+- tapOn: "Upload image from device button"
+- waitForAnimationToEnd
+- tapOn:
+    point: "16%,36%"
+- waitForAnimationToEnd
+- tapOn: "Save Changes"
+- waitForAnimationToEnd
+
+# Go back and verify photo persisted
+- tapOn: "Back"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "com.unplugged.store:id/account_avatar"
+
+# Re-open edit profile to delete photo
+- tapOn:
+    id: "com.unplugged.store:id/edit_account_iv"
+- waitForAnimationToEnd
+
+# Delete photo - first cancel, then confirm
+- tapOn: "Remove account avatar button"
+- assertVisible: "Are you sure?"
+- assertVisible: "Please confirm removing avatar"
+- tapOn: "CANCEL"
+- tapOn: "Remove account avatar button"
+- waitForAnimationToEnd
+- tapOn: "OK"
+- waitForAnimationToEnd
+
+# Verify photo removed in edit screen
+- assertVisible:
+    id: "com.unplugged.store:id/account_avatar_iv"
+
+# Go back and verify photo removed
+- tapOn: "Back"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "com.unplugged.store:id/account_avatar"
+
+# Scroll down for logout
+- swipe:
+    direction: UP
+
+# Logout
+- tapOn: "Logout"
+
+# Logout popup verification
+- assertVisible: "Logout Account"
+- assertVisible: "Are you sure you want to log out? Logging out will sign you out from all apps in the Unplugged suite."
+- tapOn: "LOGOUT"
+
+# Wait for logout to complete
+- waitForAnimationToEnd
+- pressKey: Home
+- pressKey: Back
