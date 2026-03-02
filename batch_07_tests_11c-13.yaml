@@ -1,0 +1,10 @@
+appId: com.unplugged.store
+---
+# Batch 05: Tests 11c, 12, 13
+# - 11c: Register invalid inputs (part c)
+# - 12: Register with password that include 64 characters
+# - 13: Sign in manual failed
+
+- runFlow: "11c_register_invalid_inputs.yaml"
+- runFlow: "12_register_with_password_that_include_64_characters.yaml"
+- runFlow: "13_sign_in_manual_failed.yaml"

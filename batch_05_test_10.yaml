@@ -1,0 +1,6 @@
+appId: com.unplugged.store
+---
+# Batch: Test 10
+# - 10: Subscription page all coupons paid
+
+- runFlow: "10_subscription_page_all_coupons_paid_updated.yaml"

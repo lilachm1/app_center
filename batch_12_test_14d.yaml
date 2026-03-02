@@ -1,0 +1,6 @@
+appId: com.unplugged.store
+---
+# Batch: Test 14d
+# - 14d: Verify email - invalid pin code flow
+
+- runFlow: "14d_verify_emaill_invalid_pin_code_flow.yaml"

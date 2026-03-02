@@ -1,0 +1,8 @@
+appId: com.unplugged.store
+---
+# Batch: Tests 07, 08
+# - 07: Failed subscription
+# - 08: Register password strength
+
+- runFlow: "07_failed_subscription.yaml"
+- runFlow: "08_register__password_strength.yaml"

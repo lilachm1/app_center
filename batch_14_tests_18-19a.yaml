@@ -1,0 +1,10 @@
+appId: com.unplugged.store
+---
+# Batch 10: Tests 18, 19, 19a
+# - 18: Deactivate account
+# - 19: Change password error handling
+# - 19a: Change password - password requirements
+
+- runFlow: "18_deactivate_account.yaml"
+- runFlow: "19_Change password_error handling.yaml"
+- runFlow: "19a_Change password_password_requirements.yaml"

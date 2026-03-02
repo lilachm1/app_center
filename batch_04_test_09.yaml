@@ -1,0 +1,6 @@
+appId: com.unplugged.store
+---
+# Batch: Test 09
+# - 09: Subscription page all coupons 14 days free
+
+- runFlow: "09_subscription_page_all_coupons_14_days_free.yaml"

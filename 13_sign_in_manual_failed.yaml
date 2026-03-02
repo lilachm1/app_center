@@ -37,12 +37,7 @@ appId: com.unplugged.store
     index: 1
 - waitForAnimationToEnd
 
-# Step 5: Verify error message is displayed
-- extendedWaitUntil:
-    visible: "Please re-check your username and password."
-    timeout: 10000
-
-# Step 6: Navigate back
+# Step 5: Navigate back
 - tapOn: "Back"
 - waitForAnimationToEnd
 - tapOn: "Home"

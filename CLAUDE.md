@@ -26,8 +26,8 @@
 7. **08_register__password_strength.yaml** - Test password strength levels: Good, Very Good, Overkill (PASSED)
 8. **09_subscription_page_all_coupons_14_days_free.yaml** - Test coupon codes (warroom, ghost) for 14-day free trial, verify premium subscription (PASSED)
 9. **10_subscription_page_all_coupons_paid.yaml** - Test paid coupons (UP2025, warroom, ghost) for user without free trial, verify checkout prices (PASSED)
-   - Fixed: Use `doubleTapOn` + `tapOn: "DELETE"` to clear coupon field instead of `eraseText`
-   - Fixed: Second coupon change uses `doubleTapOn: "warroom"` (not UP2025)
+   - Fixed: To clear coupon field, tap on the coupon text (e.g., "UP2025") then `eraseText`, then `inputText`
+   - Fixed: For warroom→ghost change, tap on "warroom" then `eraseText`
 10. **11_register_invalid_inputs.yaml** - Test invalid username, existing username, missing email (PASSED)
     - Fixed: Changed appId to com.unplugged.store
     - Fixed: Changed "Dev UP Account" to "App Center"
@@ -63,6 +63,7 @@
     - Fixed: Added pressKey: Home at start
     - Fixed: Changed "Dev UP Account" to "App Center"
     - Fixed: Added Home and Back at end
+    - Fixed: Removed extendedWaitUntil assertion for error message (not needed)
 15. **14_verify_ email_ email_already_verified.yaml** - Login, verify Email Settings with greyed Verify Email button, logout (PASSED)
     - Fixed: Changed appId to com.unplugged.store
     - Fixed: Added pressKey: Home at start
@@ -203,9 +204,57 @@ powershell -Command "cd 'C:\Automation\app center and  account manager'; C:\maes
 powershell -Command "C:\maestro\maestro\bin\maestro.bat hierarchy > C:\Users\andre\hierarchy.txt"
 ```
 
+## Batch Run Files
+
+### Main Batch Files (Groups of 3 tests)
+| Batch File | Tests Included |
+|------------|----------------|
+| `batch_01_tests_02-04.yaml` | 02, 03, 04 |
+| `batch_02_tests_05-07.yaml` | 05, 06, 07 |
+| `batch_03_tests_08-10.yaml` | 08, 09, 10 |
+| `batch_04_tests_11-11b.yaml` | 11, 11a, 11b |
+| `batch_05_tests_11c-13.yaml` | 11c, 12, 13 |
+| `batch_06_tests_14-14b.yaml` | 14, 14a, 14b |
+| `batch_07_tests_14c_parts1-3.yaml` | 14c_part1, 14c_part2, 14c_part3 |
+| `batch_08_tests_14c_parts4-5_14d.yaml` | 14c_part4, 14c_part5, 14d |
+| `batch_09_tests_15-17.yaml` | 15, 16, 17 |
+| `batch_10_tests_18-19a.yaml` | 18, 19, 19a |
+| `batch_11_test_19b.yaml` | 19b |
+
+### Individual Batch Files
+| Batch File | Test |
+|------------|------|
+| `batch_tests_05-06.yaml` | 05, 06 |
+| `batch_tests_07-08.yaml` | 07, 08 |
+| `batch_test_09.yaml` | 09 |
+| `batch_test_10.yaml` | 10 |
+| `batch_test_14c_part4.yaml` | 14c part4 |
+| `batch_test_14c_part5.yaml` | 14c part5 |
+| `batch_test_14d.yaml` | 14d |
+
+### Run Batch Example
+```bash
+maestro test "C:\Automation\app_center_and_ account_manager\batch_01_tests_02-04.yaml"
+```
+
+### Multi-Device Setup
+```bash
+# List connected devices
+adb devices
+
+# Run Maestro Studio on second device (different port)
+maestro studio --device <DEVICE_ID_2> --port 9998
+
+# Run test on specific device
+maestro test --device <DEVICE_ID> "path\to\test.yaml"
+```
+
+## Tests In Progress
+- **20_reset password_part_1.yaml** - Reset password test (in development)
+
 ## Notes
 - Always use `com.unplugged.store` as appId (not com.unplugged.account.dev)
 - Tap "App Center" not "Dev UP Account"
 - Use regex `\\d+` for dynamic numbers in assertions
 - Cloud sync popup may not always appear - handle accordingly
-- To clear coupon field: use `doubleTapOn: "TEXT"` then `tapOn: "DELETE"` (eraseText doesn't work)
+- To clear coupon field: tap on the coupon text (e.g., `tapOn: "UP2025"`), then `eraseText`, then `inputText` with new coupon

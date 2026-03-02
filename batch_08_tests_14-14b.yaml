@@ -1,0 +1,10 @@
+appId: com.unplugged.store
+---
+# Batch 06: Tests 14, 14a, 14b
+# - 14: Verify email - email already verified
+# - 14a: Verify email - no email address
+# - 14b: Verify email - email not verified
+
+- runFlow: "14_verify_ email_ email_already_verified.yaml"
+- runFlow: "14a_verify_emaill_no_email_address.yaml"
+- runFlow: "14b_verify_emaill__email_not_verified.yaml"

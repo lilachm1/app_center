@@ -1,0 +1,8 @@
+appId: com.unplugged.store
+---
+# Batch: Tests 05, 06
+# - 05: Register and verify basic user account
+# - 06: Forgot my password
+
+- runFlow: "05_register_and_verify_basic_user_account.yaml"
+- runFlow: "06_forgot_my_password.yaml"
