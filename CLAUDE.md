@@ -117,6 +117,20 @@
     - Fixed: Changed username to tstupl562
 22. **14a_verify_emaill_no_email_address.yaml** - Login user without email, verify "No Email Address Added" popup (PASSED)
     - Fixed: Changed username to tstupl589
+23. **20_reset_password_successful_with_keys.yaml** - Reset password flow with recovery keys (PASSED)
+    - Main entry point that runs 3 sub-steps from `20_steps/` folder:
+      - **20a**: Register new user, login, save recovery key to cloud, logout
+      - **20b**: Forgot password flow via Outlook email, upload recovery key, set new password (Lilach124!)
+      - **20c**: Login with new password to verify reset was successful, logout
+    - Uses env variable `USERNAME` shared across all steps
+    - New password after reset: Lilach124!
+24. **21_reset_password_successful_without_keys.yaml** - Reset password flow without recovery keys (PASSED)
+    - Main entry point that runs 3 sub-steps from `21_steps/` folder:
+      - **21a**: Register new user, login, save recovery key to cloud, logout
+      - **21b**: Forgot password flow via Outlook email, reset without recovery key
+      - **21c**: Login with new password to verify reset was successful, logout
+    - Uses env variable `USERNAME` shared across all steps
+    - New password after reset: Lilach124!
 
 ## Key Patterns Established
 
@@ -206,35 +220,39 @@ powershell -Command "C:\maestro\maestro\bin\maestro.bat hierarchy > C:\Users\and
 
 ## Batch Run Files
 
-### Main Batch Files (Groups of 3 tests)
+### Main Batch Files (17 batches)
 | Batch File | Tests Included |
 |------------|----------------|
 | `batch_01_tests_02-04.yaml` | 02, 03, 04 |
-| `batch_02_tests_05-07.yaml` | 05, 06, 07 |
-| `batch_03_tests_08-10.yaml` | 08, 09, 10 |
-| `batch_04_tests_11-11b.yaml` | 11, 11a, 11b |
-| `batch_05_tests_11c-13.yaml` | 11c, 12, 13 |
-| `batch_06_tests_14-14b.yaml` | 14, 14a, 14b |
-| `batch_07_tests_14c_parts1-3.yaml` | 14c_part1, 14c_part2, 14c_part3 |
-| `batch_08_tests_14c_parts4-5_14d.yaml` | 14c_part4, 14c_part5, 14d |
-| `batch_09_tests_15-17.yaml` | 15, 16, 17 |
-| `batch_10_tests_18-19a.yaml` | 18, 19, 19a |
-| `batch_11_test_19b.yaml` | 19b |
-
-### Individual Batch Files
-| Batch File | Test |
-|------------|------|
-| `batch_tests_05-06.yaml` | 05, 06 |
-| `batch_tests_07-08.yaml` | 07, 08 |
-| `batch_test_09.yaml` | 09 |
-| `batch_test_10.yaml` | 10 |
-| `batch_test_14c_part4.yaml` | 14c part4 |
-| `batch_test_14c_part5.yaml` | 14c part5 |
-| `batch_test_14d.yaml` | 14d |
+| `batch_02_tests_05-06.yaml` | 05, 06 |
+| `batch_03_tests_07-08.yaml` | 07, 08 |
+| `batch_04_test_09.yaml` | 09 |
+| `batch_05_test_10.yaml` | 10 |
+| `batch_06_tests_11-11b.yaml` | 11, 11a, 11b |
+| `batch_07_tests_11c-13.yaml` | 11c, 12, 13 |
+| `batch_08_tests_14-14b.yaml` | 14, 14a, 14b |
+| `batch_09_tests_14c_parts1-3.yaml` | 14c_part1, 14c_part2, 14c_part3 |
+| `batch_10_test_14c_part4.yaml` | 14c_part4 |
+| `batch_11_test_14c_part5.yaml` | 14c_part5 |
+| `batch_12_test_14d.yaml` | 14d |
+| `batch_13_tests_15-17.yaml` | 15, 16, 17 |
+| `batch_14_tests_18-19a.yaml` | 18, 19, 19a |
+| `batch_15_test_19b.yaml` | 19b |
+| `batch_16_test_20.yaml` | 20 (reset password with keys) |
+| `batch_17_test_21.yaml` | 21 (reset password without keys) |
 
 ### Run Batch Example
 ```bash
-maestro test "C:\Automation\app_center_and_ account_manager\batch_01_tests_02-04.yaml"
+maestro test "C:\Automation\app_center_and_account_manager\batch_01_tests_02-04.yaml"
+```
+
+### Run All Batches
+```bash
+# Run all 17 batches from start
+run_all_batches.bat
+
+# Continue from specific batch (e.g., batch 5)
+run_all_batches.bat 5
 ```
 
 ### Multi-Device Setup
@@ -249,8 +267,70 @@ maestro studio --device <DEVICE_ID_2> --port 9998
 maestro test --device <DEVICE_ID> "path\to\test.yaml"
 ```
 
-## Tests In Progress
-- **20_reset password_part_1.yaml** - Reset password test (in development)
+## Test 20 Structure
+
+Test 20 uses a subfolder structure for organization:
+
+```
+app_center_and_account_manager\
+  ├── 20_reset_password_successful_with_keys.yaml   ← RUN THIS (main entry)
+  └── 20_steps\
+      ├── 20a_reset_password_successful_with_keys.yaml  (register, save key)
+      ├── 20b_reset_password_successful_with_keys.yaml  (forgot password via Outlook)
+      └── 20c_reset_password_successful_with_keys.yaml  (login with new password)
+```
+
+**Run command:**
+```bash
+maestro test "20_reset_password_successful_with_keys.yaml"
+```
+
+**Flow:**
+1. Main file (20) defines `env: USERNAME` with random username
+2. Calls 20a → registers user, navigates to Cloud Settings, taps "Tap to reveal your Recovery Key", taps "Save Key", logs out
+3. Calls 20b → forgot password flow via Outlook email:
+   - Taps "Forgot password?", enters username, submits
+   - Opens Outlook, taps reset password email
+   - Taps "RESET MY PASSWORD"
+   - Taps "Upload recovery key file", selects saved key
+   - Enters new password (Lilach124!), confirms
+   - Asserts "Your password has been changed."
+4. Calls 20c → logs in with new password (Lilach124!) to verify reset was successful, logs out
+
+**Key:** USERNAME is shared between all steps via `runFlow` inheritance.
+
+**Key difference from Test 21:** Test 20b taps "Upload recovery key file" to reset with saved key
+
+## Test 21 Structure
+
+Test 21 (without keys) uses same structure as Test 20:
+
+```
+app_center_and_account_manager\
+  ├── 21_reset_password_successful_without_keys.yaml   ← RUN THIS (main entry)
+  └── 21_steps\
+      ├── 21a_reset_password_successful_without_keys.yaml  (register, save key)
+      ├── 21b_reset_password_successful_without_keys.yaml  (forgot password via Outlook - WITHOUT recovery key)
+      └── 21c_reset_password_successful_without_keys.yaml  (login with new password)
+```
+
+**Run command:**
+```bash
+maestro test "21_reset_password_successful_without_keys.yaml"
+```
+
+**Flow:**
+1. Main file (21) defines `env: USERNAME` with random username
+2. Calls 21a → registers user, saves recovery key, logs out
+3. Calls 21b → forgot password flow, taps "Reset without recovery key", verifies warning messages:
+   - "Reset Password without recovery key"
+   - "If you reset your password without a recovery key, all media in UP Photos and all saved passwords in UP Passwords will be permanently deleted."
+   - "Our cloud services use end-to-end encryption..."
+   - "I understand this data will be lost and choose to reset my password without a recovery key."
+   - Taps checkbox at point (10%,70%), then Continue
+4. Calls 21c → logs in with new password (Lilach124!) to verify
+
+**Key difference from Test 20:** Test 21b taps "Reset without recovery key" instead of "Upload recovery key file"
 
 ## Notes
 - Always use `com.unplugged.store` as appId (not com.unplugged.account.dev)
