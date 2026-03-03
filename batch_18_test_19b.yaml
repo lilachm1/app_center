@@ -1,6 +1,6 @@
 appId: com.unplugged.store
 ---
-# Batch 11: Test 19b
+# Batch 18: Test 19b
 # - 19b: Change password - successful
 
 - runFlow: "19b_Change password_successful.yaml"

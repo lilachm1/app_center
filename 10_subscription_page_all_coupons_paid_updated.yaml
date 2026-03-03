@@ -104,8 +104,11 @@ appId: com.unplugged.store
 - waitForAnimationToEnd
 
 # Step: Test warroom paid coupons
-- tapOn: "UP2025"
-- eraseText
+- tapOn: "Coupon Code"
+- hideKeyboard
+- longPressOn: "Coupon Code"
+- tapOn: "Select all"
+- tapOn: "Cut"
 - inputText: "warroom"
 - hideKeyboard
 - tapOn: "APPLY"
@@ -138,8 +141,11 @@ appId: com.unplugged.store
 - waitForAnimationToEnd
 
 # Step: Test ghost paid coupons
-- tapOn: "warroom"
-- eraseText
+- tapOn: "Coupon Code"
+- hideKeyboard
+- longPressOn: "Coupon Code"
+- tapOn: "Select all"
+- tapOn: "Cut"
 - inputText: "ghost"
 - hideKeyboard
 - tapOn: "APPLY"

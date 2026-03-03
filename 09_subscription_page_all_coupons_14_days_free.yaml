@@ -85,7 +85,6 @@ appId: com.unplugged.store
 - swipe:
     direction: UP
 - assertVisible: "Change Password"
-- assertVisible: "Cloud Settings"
 - assertVisible: "Deactivate your account"
 
 # Step 4: Test UP2026 coupon

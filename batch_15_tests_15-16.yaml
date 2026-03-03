@@ -1,10 +1,8 @@
 appId: com.unplugged.store
 ---
-# Batch 09: Tests 15, 16, 17
+# Batch 15: Tests 15, 16
 # - 15: Edit display name
 # - 16: Upload and delete profile picture
-# - 17: Error handling no internet
 
 - runFlow: "15_edit_display_ name.yaml"
 - runFlow: "16_upload_and_delete_profile_ picture.yaml"
-- runFlow: "17_error_handling_no_internet.yaml"

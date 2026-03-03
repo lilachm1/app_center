@@ -1,0 +1,6 @@
+appId: com.unplugged.store
+---
+# Batch 10: Test 14c part 2
+# - 14c part2: Email verification error handling (tests 4-6)
+
+- runFlow: "14c_verify_emaill_email_verification_error_handling_part2_tests4-6.yaml"
