@@ -1,8 +1,6 @@
 appId: com.unplugged.store
 ---
-# Batch 15: Tests 15, 16
-# - 15: Edit display name
+# Batch 16: Test 16
 # - 16: Upload and delete profile picture
 
-- runFlow: "15_edit_display_ name.yaml"
 - runFlow: "16_upload_and_delete_profile_ picture.yaml"

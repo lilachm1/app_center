@@ -1,6 +1,6 @@
 appId: com.unplugged.store
 ---
-# Batch 16: Test 17
+# Batch 17: Test 17
 # - 17: Error handling no internet
 
 - runFlow: "17_error_handling_no_internet.yaml"

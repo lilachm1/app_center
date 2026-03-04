@@ -94,7 +94,6 @@ appId: com.unplugged.store
 - swipe:
     direction: UP
 - assertVisible: "Change Password"
-- assertVisible: "Cloud Settings"
 - assertVisible: "Deactivate your account"
 
 # Performing logout

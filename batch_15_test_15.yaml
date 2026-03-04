@@ -1,0 +1,6 @@
+appId: com.unplugged.store
+---
+# Batch 15: Test 15
+# - 15: Edit display name
+
+- runFlow: "15_edit_display_ name.yaml"
