@@ -1,0 +1,5 @@
+appId: com.unplugged.store
+---
+# Batch 22: Test 22 - Download and Uninstall Apps
+
+- runFlow: "22_app_center_download_and_uninstall_apps.yaml"

@@ -1,0 +1,132 @@
+appId: com.unplugged.store
+---
+# Test: Download and Uninstall Apps
+# Description: This test verifies the download, cancel download, and uninstall functionality for apps in App Center.
+# Steps:
+# 1. Login with user credentials
+# 2. Download Signal app and verify download notification
+# 3. Open Signal and verify app launched
+# 4. Uninstall Signal (test cancel and confirm uninstall)
+# 5. Cancel download flow for Signal
+# 6. Download Spotify app and verify download notification
+# 7. Open Spotify and verify app launched
+# 8. Uninstall Spotify
+# 9. Logout and confirm the action
+
+- pressKey: Home
+- tapOn: "Back"
+- swipe:
+    direction: UP
+- tapOn: "App Center"
+- waitForAnimationToEnd
+
+# Step 1: Click the "Login" button on the main screen
+- tapOn: "Login"
+# Verify login screen
+- assertVisible: "Enter your username and password"
+# Step 2: Enter the username in the username field
+- tapOn: "Username"
+- inputText: "tstupl565"
+# Step 3: Enter the password in the password field
+- tapOn: "Password"
+- inputText: "Lilach123!"
+- swipe:
+    direction: UP
+# Step 4: Submit the login credentials
+- tapOn:
+    text: "LOGIN"
+    index: 1
+- waitForAnimationToEnd
+- tapOn: "NO THANKS"
+
+# Step: Download Signal and verify notification of download app
+- tapOn: "Signal Private Messenger"
+- waitForAnimationToEnd
+- tapOn: "Download"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "android:id/title"
+- tapOn: "Open"
+- waitForAnimationToEnd
+- tapOn: "Continue"
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.android.systemui:id/back"
+- tapOn:
+    id: "com.android.systemui:id/back"
+- waitForAnimationToEnd
+
+# Step: Uninstall Signal
+- tapOn: "Uninstall"
+- assertVisible: "Signal"
+- assertVisible: "Do you want to uninstall this app?"
+- tapOn: "CANCEL"
+- tapOn: "Uninstall"
+- tapOn: "OK"
+- waitForAnimationToEnd
+- assertVisible: "Download"
+
+# Step: Cancel download app
+- tapOn: "Download"
+- tapOn: "Cancel"
+- assertVisible: "Download"
+- tapOn:
+    id: "com.android.systemui:id/back"
+- waitForAnimationToEnd
+
+# Step: Download Spotify and verify notification of download app
+- assertVisible: "Spotify: Music and Podcasts"
+- tapOn: "Spotify: Music and Podcasts"
+- waitForAnimationToEnd
+- tapOn: "Download"
+- tapOn: "Cancel"
+- tapOn: "Download"
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Open"
+    timeout: 60000
+- tapOn: "Open"
+- waitForAnimationToEnd
+- tapOn:
+    point: "28%,97%"
+
+# Step: Uninstall Spotify
+- tapOn: "Uninstall"
+- waitForAnimationToEnd
+- assertVisible: "Spotify"
+- assertVisible: "Do you want to uninstall this app?"
+- tapOn: "OK"
+- waitForAnimationToEnd
+- assertVisible: "Download"
+- tapOn:
+    id: "com.android.systemui:id/back"
+
+# Navigate to account screen
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- tapOn: "Manage UP Account"
+- waitForAnimationToEnd
+- swipe:
+    direction: UP
+- assertVisible: "Deactivate your account"
+
+# Continue with logout
+- tapOn: "Logout"
+- waitForAnimationToEnd
+
+# Logout popup verification
+- assertVisible: "Logout Account"
+- assertVisible: "Are you sure you want to log out? Logging out will sign you out from all apps in the Unplugged suite."
+- tapOn: "CANCEL"
+- tapOn: "Logout"
+- tapOn: "LOGOUT"
+
+
+# Wait for logout to complete
+- waitForAnimationToEnd
+- tapOn: "Home"
+- tapOn: "Back"
