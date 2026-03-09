@@ -51,9 +51,10 @@ appId: com.unplugged.store
 - tapOn: "Continue"
 - waitForAnimationToEnd
 - tapOn:
-    id: "com.android.systemui:id/back"
-- tapOn:
-    id: "com.android.systemui:id/back"
+    id: "com.android.systemui:id/home"
+- swipe:
+    direction: UP
+- tapOn: "App Center"
 - waitForAnimationToEnd
 
 # Step: Uninstall Signal
@@ -82,17 +83,20 @@ appId: com.unplugged.store
 - tapOn: "Cancel"
 - tapOn: "Download"
 - waitForAnimationToEnd
-- waitForAnimationToEnd
-- waitForAnimationToEnd
-- waitForAnimationToEnd
-- waitForAnimationToEnd
+- assertVisible:
+    id: "android:id/title"
 - extendedWaitUntil:
     visible: "Open"
     timeout: 60000
 - tapOn: "Open"
 - waitForAnimationToEnd
+- assertVisible: "Millions of songs.\nFree on Spotify."
 - tapOn:
-    point: "28%,97%"
+    id: "com.android.systemui:id/home"
+- swipe:
+    direction: UP
+- tapOn: "App Center"
+- waitForAnimationToEnd
 
 # Step: Uninstall Spotify
 - tapOn: "Uninstall"

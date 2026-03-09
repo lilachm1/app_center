@@ -1,0 +1,6 @@
+appId: com.unplugged.store
+---
+# Batch 08: Test 12
+# - 12: Register with password that include 64 characters
+
+- runFlow: "12_register_with_password_that_include_64_characters.yaml"

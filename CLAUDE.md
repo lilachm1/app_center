@@ -1,7 +1,13 @@
 # Maestro Mobile Tests - App Center & Account Manager
 
+## Common Folders
+- **Downloads**: `C:\Users\andre\Downloads`
+- **Automation**: `C:\Automation\`
+  - `app_center_and_account_manager\` - App Center Maestro tests
+  - `account manager\` - Account Manager standalone tests
+
 ## Project Info
-- **Path:** C:\Automation\app center and account manager
+- **Path:** C:\Automation\app_center_and_account_manager
 - **App ID:** com.unplugged.store
 - **Device:** UP01240500000028
 - **Maestro Path:** C:\maestro\maestro\bin\maestro.bat
@@ -220,7 +226,7 @@ powershell -Command "C:\maestro\maestro\bin\maestro.bat hierarchy > C:\Users\and
 
 ## Batch Run Files
 
-### Main Batch Files (17 batches)
+### Main Batch Files (25 batches)
 | Batch File | Tests Included |
 |------------|----------------|
 | `batch_01_tests_02-04.yaml` | 02, 03, 04 |
@@ -229,17 +235,25 @@ powershell -Command "C:\maestro\maestro\bin\maestro.bat hierarchy > C:\Users\and
 | `batch_04_test_09.yaml` | 09 |
 | `batch_05_test_10.yaml` | 10 |
 | `batch_06_tests_11-11b.yaml` | 11, 11a, 11b |
-| `batch_07_tests_11c-13.yaml` | 11c, 12, 13 |
-| `batch_08_tests_14-14b.yaml` | 14, 14a, 14b |
-| `batch_09_tests_14c_parts1-3.yaml` | 14c_part1, 14c_part2, 14c_part3 |
-| `batch_10_test_14c_part4.yaml` | 14c_part4 |
-| `batch_11_test_14c_part5.yaml` | 14c_part5 |
-| `batch_12_test_14d.yaml` | 14d |
-| `batch_13_tests_15-17.yaml` | 15, 16, 17 |
-| `batch_14_tests_18-19a.yaml` | 18, 19, 19a |
-| `batch_15_test_19b.yaml` | 19b |
-| `batch_16_test_20.yaml` | 20 (reset password with keys) |
-| `batch_17_test_21.yaml` | 21 (reset password without keys) |
+| `batch_07_test_11c.yaml` | 11c |
+| `batch_08_test_12.yaml` | 12 |
+| `batch_09_test_13.yaml` | 13 |
+| `batch_10_tests_14-14b.yaml` | 14, 14a, 14b |
+| `batch_11_test_14c_part1.yaml` | 14c_part1 |
+| `batch_12_test_14c_part2.yaml` | 14c_part2 |
+| `batch_13_test_14c_part3.yaml` | 14c_part3 |
+| `batch_14_test_14c_part4.yaml` | 14c_part4 |
+| `batch_15_test_14c_part5.yaml` | 14c_part5 |
+| `batch_16_test_14d.yaml` | 14d |
+| `batch_17_test_15.yaml` | 15 |
+| `batch_18_test_16.yaml` | 16 |
+| `batch_19_test_17.yaml` | 17 |
+| `batch_20_tests_18-19a.yaml` | 18, 19, 19a |
+| `batch_21_test_19b.yaml` | 19b |
+| `batch_22_test_20.yaml` | 20 (reset password with keys) |
+| `batch_23_test_21.yaml` | 21 (reset password without keys) |
+| `batch_24_test_22.yaml` | 22 (download and uninstall apps) |
+| `batch_25_test_23.bat` | 23 (swipe/scroll with Python+ADB) |
 
 ### Run Batch Example
 ```bash
@@ -248,7 +262,7 @@ maestro test "C:\Automation\app_center_and_account_manager\batch_01_tests_02-04.
 
 ### Run All Batches
 ```bash
-# Run all 17 batches from start
+# Run all 25 batches from start
 run_all_batches.bat
 
 # Continue from specific batch (e.g., batch 5)
@@ -332,9 +346,76 @@ maestro test "21_reset_password_successful_without_keys.yaml"
 
 **Key difference from Test 20:** Test 21b taps "Reset without recovery key" instead of "Upload recovery key file"
 
-## Notes
-- Always use `com.unplugged.store` as appId (not com.unplugged.account.dev)
+## Test 20b Outlook Email Flow
+
+After opening Outlook, search for reset password email:
+```yaml
+- tapOn: "Search"
+- tapOn: "Reset"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Reset your Unplugged password"
+    index: 0
+- waitForAnimationToEnd
+- tapOn: "RESET MY PASSWORD"
+```
+
+After password reset in WebView:
+```yaml
+- tapOn: "NO THANKS"
+- extendedWaitUntil:
+    visible: "Your password has been changed."
+    timeout: 10000
+```
+
+## Test 21b Outlook Email Flow (Without Recovery Key)
+
+After opening Outlook, search for reset password email:
+```yaml
+- tapOn: "Search"
+- tapOn: "Reset"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Reset your Unplugged password"
+    index: 0
+- waitForAnimationToEnd
+- tapOn: "RESET MY PASSWORD"
+```
+
+Reset without recovery key flow:
+```yaml
+- swipe:
+    direction: UP
+- tapOn: "Reset without recovery key"
+- waitForAnimationToEnd
+- assertVisible: "Reset Password without recovery key"
+- assertVisible: "If you reset your password without a recovery key, all media in UP Photos and all saved passwords in UP Passwords will be permanently deleted."
+- tapOn:
+    point: "10%,70%"
+- waitForAnimationToEnd
+- tapOn: "Continue"
+```
+
+After password reset in WebView:
+```yaml
+- tapOn: "NO THANKS"
+- extendedWaitUntil:
+    visible: "Your password has been changed."
+    timeout: 10000
+```
+
+## Known Issues / Fixes
+- **eraseText on coupon**: Use long press + Select all + Cut pattern
+- **run_all_batches.bat**: Must use `call maestro` (not just `maestro`)
+- **Test 23**: Maestro scroll doesn't work - use Python+ADB instead
+- **WebView**: Coordinates can shift, text selectors unreliable
+
+## Tips
+- `waitForAnimationToEnd` after navigation
+- `hideKeyboard` after text input
+- `optional: true` for popups that may not appear
+- Environment variables persist throughout test
+- Always use `com.unplugged.store` as appId
 - Tap "App Center" not "Dev UP Account"
 - Use regex `\\d+` for dynamic numbers in assertions
-- Cloud sync popup may not always appear - handle accordingly
-- To clear coupon field: tap on the coupon text (e.g., `tapOn: "UP2025"`), then `eraseText`, then `inputText` with new coupon
+- To clear coupon field: tap on the coupon text, then `eraseText`, then `inputText`
