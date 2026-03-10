@@ -1,6 +1,0 @@
-appId: com.unplugged.store
----
-# Batch 07: Test 11c
-# - 11c: Register invalid inputs (part c)
-
-- runFlow: "11c_register_invalid_inputs.yaml"

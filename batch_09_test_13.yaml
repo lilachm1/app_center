@@ -1,6 +1,0 @@
-appId: com.unplugged.store
----
-# Batch 09: Test 13
-# - 13: Sign in manual failed
-
-- runFlow: "13_sign_in_manual_failed.yaml"

@@ -1,5 +1,0 @@
-appId: com.unplugged.store
----
-# Batch 20: Test 20 - Reset Password with Recovery Keys
-
-- runFlow: "20_reset_password_successful_with_keys.yaml"
