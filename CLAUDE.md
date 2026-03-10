@@ -137,6 +137,38 @@
       - **21c**: Login with new password to verify reset was successful, logout
     - Uses env variable `USERNAME` shared across all steps
     - New password after reset: Lilach124!
+25. **22_app_center_download_and_uninstall_apps.yaml** - Download and uninstall apps (Signal, TPUSA)
+    - Login with tstupl565 / Lilach123!
+    - Download Signal, open, uninstall (test cancel and confirm)
+    - Download TPUSA, open, uninstall
+    - Logout
+    - Changed: Replaced Spotify with TPUSA app
+26. **Test 24 - External Apps (Google, Google Meet)** - Download and uninstall external apps
+    - Uses Python+ADB for swipe (Maestro swipe doesn't work on search results)
+    - Folder: `24_external_steps/`
+    - Batch file: `run_test_24_external.bat`
+    - Login with tstupl565 / Lilach123!
+    - Search "google", Python swipe to find results
+    - Google: External warning → Download → Open → Uninstall
+    - Google Meet: External warning → Download → Open → Uninstall
+    - Navigate to account → Logout
+27. **Test 25a - Search App Scenarios 1-6** - Search functionality tests (PASSED)
+    - Login with tstupl565 / Lilach123!
+    - Scenario 1: lowercase "signal" → finds "Signal® by Farmers®"
+    - Scenario 2: uppercase "SIGNAL" → finds "Signal® by Farmers®"
+    - Scenario 3: mixed case "SiGnAl" → finds "Signal® by Farmers®"
+    - Scenario 4: partial start "sig" → finds "FirstNet Single Sign-On"
+    - Scenario 5: partial end "nal" → finds "Heartland National Mobile"
+    - Scenario 6: with spaces "signal private" → finds "Signal Private Messenger"
+    - Logout
+28. **Test 25b - Search App Scenarios 8-13** - Edge case search tests (PASSED)
+    - Login with tstupl565 / Lilach123!
+    - Scenario 8: "xyzabc123" → finds "Learn ABC123(Fun Learning)"
+    - Scenario 9: special chars "@#$%" → finds "Gmail"
+    - Scenario 10: numbers only "123" → finds "12345 - Learn Counting"
+    - Scenario 12: single letter "s" → shows "Start typing to search…"
+    - Scenario 13: long string "signalprivatemessengerapplication" → finds "Google Messages"
+    - Logout
 
 ## Key Patterns Established
 
@@ -226,7 +258,7 @@ powershell -Command "C:\maestro\maestro\bin\maestro.bat hierarchy > C:\Users\and
 
 ## Batch Run Files
 
-### Main Batch Files (25 batches)
+### Main Batch Files (28 batches)
 | Batch File | Tests Included |
 |------------|----------------|
 | `batch_01_tests_02-04.yaml` | 02, 03, 04 |
@@ -254,6 +286,9 @@ powershell -Command "C:\maestro\maestro\bin\maestro.bat hierarchy > C:\Users\and
 | `batch_23_test_21.yaml` | 21 (reset password without keys) |
 | `batch_24_test_22.yaml` | 22 (download and uninstall apps) |
 | `batch_25_test_23.bat` | 23 (swipe/scroll with Python+ADB) |
+| `run_test_24_external.bat` | 24 (external apps - Google, Google Meet) |
+| `batch_27_test_25a.bat` | 25a (search scenarios 1-6) |
+| `batch_28_test_25b.bat` | 25b (search scenarios 8-13) |
 
 ### Run Batch Example
 ```bash
@@ -262,11 +297,15 @@ maestro test "C:\Automation\app_center_and_account_manager\batch_01_tests_02-04.
 
 ### Run All Batches
 ```bash
-# Run all 25 batches from start
+# Run all 28 batches from start
 run_all_batches.bat
 
 # Continue from specific batch (e.g., batch 5)
 run_all_batches.bat 5
+
+# Run Test 25a or 25b individually
+batch_27_test_25a.bat
+batch_28_test_25b.bat
 ```
 
 ### Multi-Device Setup

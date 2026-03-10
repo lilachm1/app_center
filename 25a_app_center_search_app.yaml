@@ -1,0 +1,137 @@
+appId: com.unplugged.store
+---
+# Test 25a: Search App - Scenarios 1-7
+# Tests: lowercase, uppercase, mixed case, partial name, spaces
+
+- pressKey: Home
+- tapOn: "Back"
+- swipe:
+    direction: UP
+- tapOn: "App Center"
+- waitForAnimationToEnd
+
+# Login
+- tapOn: "Login"
+- assertVisible: "Enter your username and password"
+- tapOn: "Username"
+- inputText: "tstupl565"
+- tapOn: "Password"
+- inputText: "Lilach123!"
+- swipe:
+    direction: UP
+- tapOn:
+    text: "LOGIN"
+    index: 1
+- waitForAnimationToEnd
+- tapOn: "NO THANKS"
+
+# Tap search button
+- tapOn:
+    point: "86%,87%"
+- waitForAnimationToEnd
+
+# Scenario 1: Lowercase - "signal"
+- inputText: "signal"
+- waitForAnimationToEnd
+- assertVisible: "Search Results for: \"signal\""
+- assertVisible: "Signal® by Farmers®"
+
+# Go back from search
+- tapOn:
+    point: "10%,8%"
+
+# Tap search button
+- tapOn:
+    point: "86%,87%"
+- waitForAnimationToEnd
+
+# Scenario 2: Uppercase - "SIGNAL"
+- inputText: "SIGNAL"
+- waitForAnimationToEnd
+- assertVisible: "Search Results for: \"SIGNAL\""
+- assertVisible: "Signal® by Farmers®"
+
+# Go back from search
+- tapOn:
+    point: "10%,8%"
+
+# Tap search button
+- tapOn:
+    point: "86%,87%"
+- waitForAnimationToEnd
+
+# Scenario 3: Mixed case - "SiGnAl"
+- inputText: "SiGnAl"
+- waitForAnimationToEnd
+- assertVisible: "Search Results for: \"SiGnAl\""
+- assertVisible: "Signal® by Farmers®"
+
+# Go back from search
+- tapOn:
+    point: "10%,8%"
+
+# Tap search button
+- tapOn:
+    point: "86%,87%"
+- waitForAnimationToEnd
+
+# Scenario 4: Partial name start - "sig"
+- inputText: "sig"
+- waitForAnimationToEnd
+- assertVisible: "Search Results for: \"sig\""
+- assertVisible: "FirstNet Single Sign-On"
+
+# Go back from search
+- tapOn:
+    point: "10%,8%"
+
+# Tap search button
+- tapOn:
+    point: "86%,87%"
+- waitForAnimationToEnd
+
+# Scenario 5: Partial name end - "nal"
+- inputText: "nal"
+- waitForAnimationToEnd
+- assertVisible: "Search Results for: \"nal\""
+- assertVisible: "Heartland National Mobile"
+
+# Go back from search
+- tapOn:
+    point: "10%,8%"
+
+# Tap search button
+- tapOn:
+    point: "86%,87%"
+- waitForAnimationToEnd
+
+# Scenario 6: With spaces - "signal private"
+- inputText: "signal private"
+- waitForAnimationToEnd
+- assertVisible: "Search Results for: \"signal private\""
+- assertVisible: "Signal Private Messenger"
+
+# Go back from search
+- tapOn:
+    point: "10%,8%"
+
+# Navigate to account for logout
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- tapOn: "Manage UP Account"
+- waitForAnimationToEnd
+- swipe:
+    direction: UP
+- assertVisible: "Deactivate your account"
+
+# Logout
+- tapOn: "Logout"
+- waitForAnimationToEnd
+- assertVisible: "Logout Account"
+- assertVisible: "Are you sure you want to log out? Logging out will sign you out from all apps in the Unplugged suite."
+- tapOn: "CANCEL"
+- tapOn: "Logout"
+- tapOn: "LOGOUT"
+- waitForAnimationToEnd
+- pressKey: Home
+- tapOn: "Back"

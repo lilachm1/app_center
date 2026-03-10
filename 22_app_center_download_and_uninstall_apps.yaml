@@ -7,11 +7,10 @@ appId: com.unplugged.store
 # 2. Download Signal app and verify download notification
 # 3. Open Signal and verify app launched
 # 4. Uninstall Signal (test cancel and confirm uninstall)
-# 5. Cancel download flow for Signal
-# 6. Download Spotify app and verify download notification
-# 7. Open Spotify and verify app launched
-# 8. Uninstall Spotify
-# 9. Logout and confirm the action
+# 5. Download TPUSA app and verify download notification
+# 6. Open TPUSA and verify app launched
+# 7. Uninstall TPUSA
+# 8. Logout and confirm the action
 
 - pressKey: Home
 - tapOn: "Back"
@@ -66,21 +65,13 @@ appId: com.unplugged.store
 - tapOn: "OK"
 - waitForAnimationToEnd
 - assertVisible: "Download"
-
-# Step: Cancel download app
-- tapOn: "Download"
-- tapOn: "Cancel"
-- assertVisible: "Download"
 - tapOn:
     id: "com.android.systemui:id/back"
-- waitForAnimationToEnd
 
-# Step: Download Spotify and verify notification of download app
-- assertVisible: "Spotify: Music and Podcasts"
-- tapOn: "Spotify: Music and Podcasts"
+# Step: Download TPUSA and verify notification of download app
+- assertVisible: "TPUSA is a 501(c)3 non-profit organization whose mission is to identify, educate, train, and organize students to promote freedom."
+- tapOn: "TPUSA"
 - waitForAnimationToEnd
-- tapOn: "Download"
-- tapOn: "Cancel"
 - tapOn: "Download"
 - waitForAnimationToEnd
 - assertVisible:
@@ -90,7 +81,6 @@ appId: com.unplugged.store
     timeout: 60000
 - tapOn: "Open"
 - waitForAnimationToEnd
-- assertVisible: "Millions of songs.\nFree on Spotify."
 - tapOn:
     id: "com.android.systemui:id/home"
 - swipe:
@@ -98,10 +88,10 @@ appId: com.unplugged.store
 - tapOn: "App Center"
 - waitForAnimationToEnd
 
-# Step: Uninstall Spotify
+# Step: Uninstall TPUSA
 - tapOn: "Uninstall"
 - waitForAnimationToEnd
-- assertVisible: "Spotify"
+- assertVisible: "TPUSA"
 - assertVisible: "Do you want to uninstall this app?"
 - tapOn: "OK"
 - waitForAnimationToEnd

@@ -1,0 +1,33 @@
+appId: com.unplugged.store
+---
+# Test 24 Part 1: Login and search for external apps
+# Called by batch file
+
+- pressKey: Home
+- tapOn: "Back"
+- swipe:
+    direction: UP
+- tapOn: "App Center"
+- waitForAnimationToEnd
+
+# Login
+- tapOn: "Login"
+- assertVisible: "Enter your username and password"
+- tapOn: "Username"
+- inputText: "tstupl565"
+- tapOn: "Password"
+- inputText: "Lilach123!"
+- swipe:
+    direction: UP
+- tapOn:
+    text: "LOGIN"
+    index: 1
+- waitForAnimationToEnd
+- tapOn: "NO THANKS"
+
+# Tap on search button and input google
+- tapOn:
+    point: "86%,87%"
+- inputText: "google"
+- hideKeyboard
+- waitForAnimationToEnd
