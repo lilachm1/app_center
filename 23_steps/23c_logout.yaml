@@ -1,36 +1,9 @@
 appId: com.unplugged.store
 ---
-# Test 23c: Logout from App Center
+# Test 23c: Return to Home
 # Python script returns to Featured page before this runs
 
 - waitForAnimationToEnd
-# Pull down notification bar to dismiss if needed
-- swipe:
-    start: "50%,15%"
-    end: "50%,5%"
-- swipe:
-    start: "50%,15%"
-    end: "50%,5%"
 
-# Navigate to account screen
-- tapOn:
-    id: "com.unplugged.store:id/user_avatar_iv"
-- tapOn: "Manage UP Account"
-- waitForAnimationToEnd
-- swipe:
-    direction: UP
-- assertVisible: "Deactivate your account"
-
-# Logout
-- tapOn: "Logout"
-- waitForAnimationToEnd
-- assertVisible: "Logout Account"
-- assertVisible: "Are you sure you want to log out? Logging out will sign you out from all apps in the Unplugged suite."
-- tapOn: "CANCEL"
-- tapOn: "Logout"
-- tapOn: "LOGOUT"
-
-# Wait for logout to complete
-- waitForAnimationToEnd
-- tapOn: "Home"
-- tapOn: "Back"
+# Return to home
+- stopApp: com.unplugged.store

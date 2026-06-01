@@ -1,0 +1,12 @@
+PASSED  Test 02 - Remove Sentry Tracker from App Center 
+PASSED  Test 22 - Download and Uninstall Apps 
+PASSED  Test 23 - App Center Swipe/Scroll 
+PASSED  Test 24 - External Apps 
+PASSED  Test 25a - Search App Scenarios 1-6 
+PASSED  Test 25b - Search App Scenarios 8-13 
+PASSED  Test 26 - Search App X Button 
+PASSED  Test 27 - Your Apps 
+PASSED  Test 28 - Get Support 
+PASSED  Test 29 - Request App 
+PASSED  Test 30 - Account Manager Close/Open UP Apps No Login 
+FAILED  Test 31 - Account Manager Open UP Apps No Login 

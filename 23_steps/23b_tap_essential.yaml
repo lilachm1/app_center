@@ -1,0 +1,8 @@
+appId: com.unplugged.store
+---
+# Switch to Essential Apps tab
+
+- tapOn:
+    point: "48%,15%"
+- waitForAnimationToEnd
+- assertVisible: "Essentials"

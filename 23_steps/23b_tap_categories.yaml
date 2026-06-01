@@ -1,0 +1,8 @@
+appId: com.unplugged.store
+---
+# Switch to Categories tab
+
+- tapOn:
+    point: "76%,15%"
+- waitForAnimationToEnd
+- assertVisible: "Categories"

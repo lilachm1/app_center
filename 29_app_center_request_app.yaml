@@ -1,0 +1,54 @@
+appId: com.unplugged.store
+---
+# Test 29: Request App
+# This test verifies that clicking on "Request App" redirects to request app form, then sends app request and verifies it's working.
+#
+# Steps:
+# 1. Click user avatar icon
+# 2. Click "Request App"
+# 3. Fill and submit app request form
+# 4. Verify confirmation message
+# 5. Navigate back to App Center
+
+- launchApp:
+    appId: com.unplugged.store
+- waitForAnimationToEnd
+
+# Step 1: Click user avatar icon
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- waitForAnimationToEnd
+
+# Step 2: Click "Request App"
+- tapOn: "Request App"
+- waitForAnimationToEnd
+
+# Step 3: Fill and submit app request form
+- assertVisible: "Submit"
+- assertVisible:
+    text: "App Request"
+    index: 0
+- tapOn: "App Name *"
+- inputText: "test123"
+- assertVisible: "Please provide a link to the app"
+- tapOn: "Your Email Address"
+- inputText: "lilach@unplugged.com"
+- tapOn: "Verify Your Email Address"
+- inputText: "lilach@unplugged.com"
+- tapOn: "SUBMIT FORM"
+- waitForAnimationToEnd
+
+# Step 4: Verify confirmation message
+- swipe:
+    direction: DOWN
+- assertVisible: "Submit"
+- assertVisible:
+    text: "App Request"
+    index: 0
+- assertVisible: "Thank you for submitting your app request. We'll send you email notifications updating you on its status via our Intercom support platform."
+
+# Step 5: Navigate back to App Center
+- tapOn: "Back"
+- waitForAnimationToEnd
+
+- stopApp: com.unplugged.store

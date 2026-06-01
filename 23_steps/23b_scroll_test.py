@@ -1,7 +1,10 @@
 import subprocess
 import time
+import sys
+import os
 
-DEVICE = "UP01240500000028"
+# Get device from command line arg, environment variable, or use default
+DEVICE = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('MAESTRO_DEVICE', os.environ.get('DEVICE', 'UP01240500000028'))
 
 def adb_swipe(x1, y1, x2, y2, duration=500):
     """Execute ADB swipe command"""
@@ -55,8 +58,8 @@ if __name__ == "__main__":
 
     # Tap on Essential Apps tab (approximate coordinates)
     print("\n--- TAP: Essential Apps ---")
-    adb_tap(540, 300)  # Adjust coordinates if needed
-    time.sleep(2)
+    adb_tap(540, 250)  # Center tab
+    time.sleep(3)
 
     # Essential Apps page scroll test
     print("\n--- ESSENTIAL APPS PAGE ---")
@@ -110,8 +113,8 @@ if __name__ == "__main__":
 
     # Tap on Categories tab (approximate coordinates)
     print("\n--- TAP: Categories ---")
-    adb_tap(900, 300)  # Adjust coordinates if needed
-    time.sleep(2)
+    adb_tap(810, 250)  # Right tab
+    time.sleep(3)
 
     # Categories page scroll test
     print("\n--- CATEGORIES PAGE ---")
@@ -124,7 +127,7 @@ if __name__ == "__main__":
 
     # Go back to Featured tab for logout
     print("\n--- Go back to Featured ---")
-    adb_tap(180, 300)  # Featured tab
-    time.sleep(2)
+    adb_tap(270, 250)  # Left tab (Featured)
+    time.sleep(3)
 
     print("\n=== Scroll Test Complete ===")

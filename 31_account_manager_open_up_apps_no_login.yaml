@@ -1,0 +1,160 @@
+appId: com.unplugged.store
+---
+# Test 31: Account Manager - Open - UP Apps No Login - cloud photos + messenger + password manager open normally
+# This test verifies that some UP apps (App Center, VPN, Antivirus, Support) can be opened without login,
+# while Cloud Photos, UP Messenger, and UP Passwords will open now because they require account connection.
+#
+# Steps:
+# 1. Log in into account manager
+# 2. Open App Center without login
+# 3. Open VPN without login
+# 4. Open Antivirus without login
+# 5. Open Support without login
+# 6. Verify Cloud Photos open
+# 7. Verify UP Messenger open
+# 8. Verify UP Passwords open - lock screen
+# 9. Logout from account manager
+
+# Step 1: Log in to account manager
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- tapOn: "Login"
+- tapOn: "Username"
+- inputText: "tstupl589"
+- tapOn: "Password"
+- inputText: "Lilach123!"
+- hideKeyboard
+- tapOn:
+    text: "LOGIN"
+    index: 1
+- waitForAnimationToEnd
+- tapOn: "NO THANKS"
+- waitForAnimationToEnd
+- stopApp: com.unplugged.account
+
+# Step 2: Open App Center without login
+- launchApp:
+    appId: com.unplugged.store
+- waitForAnimationToEnd
+- assertVisible: "In the Spotlight"
+- assertVisible: "Curated selections by Unplugged"
+- stopApp: com.unplugged.store
+
+# Step 3: Open VPN without login - Clear storage first
+- clearState: com.unplugged.vpn
+- launchApp:
+    appId: com.unplugged.vpn
+- waitForAnimationToEnd
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+# - tapOn: "ALLOW"
+# - waitForAnimationToEnd
+- assertVisible: "Disconnected"
+- assertVisible: "Select VPN Site"
+- tapOn: "Disconnected"
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- tapOn: "Connected"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+- stopApp: com.unplugged.vpn
+
+# Step 4: Open Antivirus without login - Clear storage first
+- clearState: com.unplugged.antivirus
+- launchApp:
+    appId: com.unplugged.antivirus
+- waitForAnimationToEnd
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+# - tapOn: "ALLOW"
+# - tapOn: "ALLOW ALL"
+# - tapOn: "ALLOW"
+# - waitForAnimationToEnd
+- assertVisible: "You are protected"
+- assertVisible: "There are no previous scans"
+- stopApp: com.unplugged.antivirus
+
+# Step 5: Open Support without login
+- launchApp:
+    appId: com.unplugged.support
+- waitForAnimationToEnd
+- assertVisible: "Support for your\nUP Phone"
+- assertVisible: "We have a dedicated support center that is ready to help."
+- stopApp: com.unplugged.support
+
+# Step 6: Open Cloud Photos - verify its open
+- launchApp:
+    appId: com.unplugged.photos
+- waitForAnimationToEnd
+- assertVisible: "Cloud photos needs permission to preserve your photos"
+- stopApp: com.unplugged.photos
+
+# Step 7: Open UP Messenger - verify it redirect to login screen and perform log in
+- launchApp:
+    appId: com.unplugged.messenger
+- waitForAnimationToEnd
+- assertVisible: "Register"
+# log in up messenger
+- tapOn: "Login"
+- tapOn: "Username"
+- inputText: "tstupl589"
+- tapOn: "Password"
+- inputText: "Lilach123!"
+- hideKeyboard
+- tapOn:
+    text: "LOGIN"
+    index: 1
+- waitForAnimationToEnd
+- tapOn: "NO THANKS"
+- waitForAnimationToEnd
+- assertVisible: "It's your conversation. Own it."
+- tapOn: "Get started"
+- waitForAnimationToEnd
+- assertVisible: "Welcome to UP Messenger,\ntstupl589."
+- tapOn: "Dismiss"
+- tapOn: "Profile picture of user tstupl589"
+- waitForAnimationToEnd
+- tapOn: "Sign out"
+- waitForAnimationToEnd
+- tapOn:
+    text: "SIGN OUT"
+    index: 1
+- waitForAnimationToEnd
+- stopApp: com.unplugged.messenger
+
+# Step 8: Open UP Passwords - verify screen lock required
+- launchApp:
+    appId: com.unplugged.passwords
+- waitForAnimationToEnd
+- assertVisible: "Screen Lock Required"
+- stopApp: com.unplugged.passwords
+
+# Step 9: Logout from account manager
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- swipe:
+    direction: UP
+- tapOn: "Logout"
+- tapOn: "LOGOUT"
+- stopApp: com.unplugged.account
+
+# Step 10: Verify Cloud Photos, UP Messenger, UP Passwords redirect to account login screen after logout
+- launchApp:
+    appId: com.unplugged.photos
+- waitForAnimationToEnd
+- assertVisible: "Login"
+- stopApp: com.unplugged.photos
+
+- launchApp:
+    appId: com.unplugged.messenger
+- waitForAnimationToEnd
+- assertVisible: "Login"
+- stopApp: com.unplugged.messenger
+
+- launchApp:
+    appId: com.unplugged.passwords
+- waitForAnimationToEnd
+- assertVisible: "Screen Lock Required"
+- stopApp: com.unplugged.passwords

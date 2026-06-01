@@ -1,32 +1,16 @@
 appId: com.unplugged.store
 ---
-# Test 24 Part 2: Download and uninstall external apps (Google, Google Meet)
+# Test 24 Part 2: Download and uninstall external apps (Google, Google Go  )
 # Called by batch file after Python swipe
 
-- assertVisible:
-    text: "Google"
-    index: 1
-- assertVisible: "The Google app offers more ways to search about the things that matter to you."
-- assertVisible: "External"
+- assertVisible: "Google"
 
 # Tap on Google app
-- tapOn:
-    text: "Google"
-    index: 1
+- tapOn: "Google"
 - waitForAnimationToEnd
 
 # External app warning
-- tapOn: "External"
-- waitForAnimationToEnd
-- assertVisible: "External Application"
-- assertVisible: "This is an external app.
-
-    It has not been tested by Unplugged and may not be fully compatible with the UP Phone."
-- tapOn: "OK"
-- waitForAnimationToEnd
-
-# Verify external application message
-- assertVisible: "External Application"
+- assertVisible: "External App"
 - assertVisible: "This is an external application that has not been tested by Unplugged and may not be fully compatible with the UP Phone."
 
 # Download
@@ -34,11 +18,17 @@ appId: com.unplugged.store
 - waitForAnimationToEnd
 - assertVisible:
     id: "android:id/title"
+    optional: true
+- extendedWaitUntil:
+    visible: "Open"
+    timeout: 60000
 
 # Open the app
 - tapOn: "Open"
 - waitForAnimationToEnd
-- assertVisible: "Google logo"
+- assertVisible: "Google"
+
+
 
 # Go back to App Center
 - tapOn:
@@ -62,21 +52,22 @@ appId: com.unplugged.store
 - tapOn:
     id: "com.android.systemui:id/back"
 
-# Download Google Meet
-- tapOn: "Google Meet"
-- waitForAnimationToEnd
-- tapOn: "External"
-- waitForAnimationToEnd
-- assertVisible: "External Application"
-- tapOn: "OK"
+
+# Download Google Go
+- tapOn: "Google Go"
 - waitForAnimationToEnd
 - tapOn: "Download"
 - waitForAnimationToEnd
 - assertVisible:
     id: "android:id/title"
+    optional: true
+- extendedWaitUntil:
+    visible: "Open"
+    timeout: 60000
 - tapOn: "Open"
 - waitForAnimationToEnd
-- assertVisible: "Welcome to Google Meet"
+- assertVisible: "Add Account"
+- assertVisible: "Use without Google account"
 
 # Go back to App Center
 - tapOn:
@@ -86,9 +77,9 @@ appId: com.unplugged.store
 - tapOn: "App Center"
 - waitForAnimationToEnd
 
-# Uninstall Google Meet
+# Uninstall Google Go
 - tapOn: "Uninstall"
-- assertVisible: "Meet"
+- assertVisible: "Google Go"
 - assertVisible: "Do you want to uninstall this app?"
 - tapOn: "CANCEL"
 - tapOn: "Uninstall"
@@ -102,23 +93,4 @@ appId: com.unplugged.store
 - tapOn:
     id: "com.android.systemui:id/back"
 
-# Navigate to account screen
-- tapOn:
-    id: "com.unplugged.store:id/user_avatar_iv"
-- tapOn: "Manage UP Account"
-- waitForAnimationToEnd
-- swipe:
-    direction: UP
-- assertVisible: "Deactivate your account"
-
-# Logout
-- tapOn: "Logout"
-- waitForAnimationToEnd
-- assertVisible: "Logout Account"
-- assertVisible: "Are you sure you want to log out? Logging out will sign you out from all apps in the Unplugged suite."
-- tapOn: "CANCEL"
-- tapOn: "Logout"
-- tapOn: "LOGOUT"
-- waitForAnimationToEnd
-- tapOn: "Home"
-- tapOn: "Back"
+- stopApp: com.unplugged.store

@@ -1,0 +1,67 @@
+appId: com.unplugged.store
+---
+# Test 02- Remove Sentry tracker from App Center
+#
+# This test:
+# Run an antivirus scan and verify that there is no Sentry tracker in App Center, UP Account.
+
+
+# Reset Antivirus app state
+- clearState: com.unplugged.antivirus
+
+# Launch Antivirus app (com.unplugged.antivirus)
+- tapOn: "Home"
+- swipe:
+    direction: UP
+- tapOn: "Antivirus"
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+- tapOn: "ALLOW"
+- tapOn: "ALLOW ALL"
+- waitForAnimationToEnd
+- tapOn: "ALLOW"
+- waitForAnimationToEnd
+- tapOn: "Quick Scan"
+- waitForAnimationToEnd
+- tapOn: "Start Scan"
+
+# Wait for scan to complete and verify all scanners finished
+- extendedWaitUntil:
+    visible:
+      text: "Finished"
+      index: 0
+    timeout: 480000
+- extendedWaitUntil:
+    visible:
+      text: "Finished"
+      index: 1
+    timeout: 480000
+- extendedWaitUntil:
+    visible:
+      text: "Finished"
+      index: 2
+    timeout: 480000
+
+# Check scan results - scroll to see all apps
+- tapOn:
+    point: "79%,87%"
+- waitForAnimationToEnd
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- assertNotVisible: "App Center"
+- assertNotVisible: "UP Account"
+- stopApp: com.unplugged.antivirus
+

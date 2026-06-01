@@ -1,0 +1,14 @@
+appId: com.unplugged.store
+---
+# Cleanup flow: runs after test failure + adb clear com.unplugged.account
+# Navigates device back to a clean state before the next test
+
+- tapOn: "Home"
+- tapOn: "Back"
+- launchApp:
+    appId: com.unplugged.store
+    stopApp: true
+- tapOn:
+    text: "ALLOW"
+    optional: true
+- waitForAnimationToEnd

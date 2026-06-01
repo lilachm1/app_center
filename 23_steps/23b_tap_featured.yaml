@@ -1,0 +1,7 @@
+appId: com.unplugged.store
+---
+# Switch back to Featured tab
+
+- tapOn: "Featured"
+- waitForAnimationToEnd
+- assertVisible: "Featured"

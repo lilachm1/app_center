@@ -1,0 +1,5 @@
+appId: com.unplugged.store
+---
+# Batch 29: Test 26 - Search App X Button
+
+- runFlow: "26_app_center_search_app_x_button.yaml"

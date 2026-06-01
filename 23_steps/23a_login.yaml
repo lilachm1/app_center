@@ -1,29 +1,11 @@
 appId: com.unplugged.store
 ---
-# Test 23a: Login to App Center
+# Test 23a: Navigate to App Center
 
-- pressKey: Home
-- tapOn: "Back"
-- swipe:
-    direction: UP
-- tapOn: "App Center"
+- launchApp:
+    appId: com.unplugged.store
 - waitForAnimationToEnd
 
-# Login
-- tapOn: "Login"
-- assertVisible: "Enter your username and password"
-- tapOn: "Username"
-- inputText: "tstupl565"
-- tapOn: "Password"
-- inputText: "Lilach123!"
-- swipe:
-    direction: UP
-- tapOn:
-    text: "LOGIN"
-    index: 1
-- waitForAnimationToEnd
-- tapOn: "NO THANKS"
-
-# Verify logged in
+# Verify at App Center
 - assertVisible: "App Center"
 - assertVisible: "Featured"

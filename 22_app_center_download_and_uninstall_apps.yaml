@@ -3,43 +3,21 @@ appId: com.unplugged.store
 # Test: Download and Uninstall Apps
 # Description: This test verifies the download, cancel download, and uninstall functionality for apps in App Center.
 # Steps:
-# 1. Login with user credentials
-# 2. Download Signal app and verify download notification
+# 1. Download Signal app and verify download notification
 # 3. Open Signal and verify app launched
 # 4. Uninstall Signal (test cancel and confirm uninstall)
-# 5. Download TPUSA app and verify download notification
-# 6. Open TPUSA and verify app launched
-# 7. Uninstall TPUSA
+# 5. Download Proton Mail app and verify download notification
+# 6. Open Proton Mail and verify app launched
+# 7. Uninstall Proton Mail
 # 8. Logout and confirm the action
 
-- pressKey: Home
-- tapOn: "Back"
-- swipe:
-    direction: UP
-- tapOn: "App Center"
+- launchApp:
+    appId: com.unplugged.store
 - waitForAnimationToEnd
 
-# Step 1: Click the "Login" button on the main screen
-- tapOn: "Login"
-# Verify login screen
-- assertVisible: "Enter your username and password"
-# Step 2: Enter the username in the username field
-- tapOn: "Username"
-- inputText: "tstupl565"
-# Step 3: Enter the password in the password field
-- tapOn: "Password"
-- inputText: "Lilach123!"
-- swipe:
-    direction: UP
-# Step 4: Submit the login credentials
-- tapOn:
-    text: "LOGIN"
-    index: 1
-- waitForAnimationToEnd
-- tapOn: "NO THANKS"
 
 # Step: Download Signal and verify notification of download app
-- tapOn: "Signal Private Messenger"
+- tapOn: "Signal"
 - waitForAnimationToEnd
 - tapOn: "Download"
 - waitForAnimationToEnd
@@ -68,12 +46,10 @@ appId: com.unplugged.store
 - tapOn:
     id: "com.android.systemui:id/back"
 
-# Step: Download TPUSA and verify notification of download app
-- assertVisible: "TPUSA is a 501(c)3 non-profit organization whose mission is to identify, educate, train, and organize students to promote freedom."
-- tapOn: "TPUSA"
+# Step: Download Proton Mail and verify notification of download app
+- tapOn: "Proton Mail"
 - waitForAnimationToEnd
 - tapOn: "Download"
-- waitForAnimationToEnd
 - assertVisible:
     id: "android:id/title"
 - extendedWaitUntil:
@@ -81,6 +57,7 @@ appId: com.unplugged.store
     timeout: 60000
 - tapOn: "Open"
 - waitForAnimationToEnd
+- assertVisible: "Proton Mail"
 - tapOn:
     id: "com.android.systemui:id/home"
 - swipe:
@@ -88,10 +65,10 @@ appId: com.unplugged.store
 - tapOn: "App Center"
 - waitForAnimationToEnd
 
-# Step: Uninstall TPUSA
+# Step: Uninstall Proton Mail
 - tapOn: "Uninstall"
 - waitForAnimationToEnd
-- assertVisible: "TPUSA"
+- assertVisible: "Proton Mail"
 - assertVisible: "Do you want to uninstall this app?"
 - tapOn: "OK"
 - waitForAnimationToEnd
@@ -99,28 +76,4 @@ appId: com.unplugged.store
 - tapOn:
     id: "com.android.systemui:id/back"
 
-# Navigate to account screen
-- tapOn:
-    id: "com.unplugged.store:id/user_avatar_iv"
-- tapOn: "Manage UP Account"
-- waitForAnimationToEnd
-- swipe:
-    direction: UP
-- assertVisible: "Deactivate your account"
-
-# Continue with logout
-- tapOn: "Logout"
-- waitForAnimationToEnd
-
-# Logout popup verification
-- assertVisible: "Logout Account"
-- assertVisible: "Are you sure you want to log out? Logging out will sign you out from all apps in the Unplugged suite."
-- tapOn: "CANCEL"
-- tapOn: "Logout"
-- tapOn: "LOGOUT"
-
-
-# Wait for logout to complete
-- waitForAnimationToEnd
-- tapOn: "Home"
-- tapOn: "Back"
+- stopApp: com.unplugged.store

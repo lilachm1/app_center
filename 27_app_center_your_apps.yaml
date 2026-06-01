@@ -1,0 +1,46 @@
+appId: com.unplugged.store
+---
+# Test 27: Your Apps - Verify Installed Apps and Updates
+# This test verifies the "Your Apps" section displays installed apps and handles updates if available.
+#
+# Steps:
+# 1. Click user avatar icon
+# 2. Click "Your Apps"
+# 3. Verify installed apps are displayed (UP Messenger, LibreOffice Viewer, Passwords)
+# 4. Verify update buttons if present
+# 5. Navigate back to App Center
+
+- launchApp:
+    appId: com.unplugged.store
+- waitForAnimationToEnd
+
+# Step 1: Click user avatar icon
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- waitForAnimationToEnd
+
+# Step 2: Click "Your Apps"
+- tapOn: "Your Apps"
+- waitForAnimationToEnd
+
+# Step 3: Verify "Installed Apps" section and installed apps
+- assertVisible: "Installed Apps"
+- assertVisible: "UP Messenger"
+- assertVisible: "LibreOffice Viewer"
+- assertVisible: "Passwords"
+
+# Step 4: Verify update buttons (if present)
+- assertVisible:
+    text: "Update All"
+    optional: true
+- assertVisible:
+    text: "UPDATE"
+    optional: true
+
+# Step 5: Navigate back to App Center
+- tapOn: "Back"
+- waitForAnimationToEnd
+- tapOn: "Back"
+- waitForAnimationToEnd
+
+- stopApp: com.unplugged.store

@@ -1,0 +1,53 @@
+appId: com.unplugged.store
+---
+# Test 26: Search App X Button
+# This test checks the functionality of the search bar and the "X" button to clear the search input.
+#
+# Steps:
+# 1. Verify the search bar is displayed
+# 2. Click the search bar and enter the text "up A"
+# 3. Click the "X" button to clear the search input
+# 4. Re-enter the text "up A" in the search bar to confirm it works after clearing
+
+- launchApp:
+    appId: com.unplugged.store
+- waitForAnimationToEnd
+
+# Open search screen
+- tapOn:
+    point: "86%,87%"
+- waitForAnimationToEnd
+
+# Step 1: Verify the search bar is displayed
+- assertVisible:
+    id: "com.unplugged.store:id/search_apps_input"
+
+# Step 2: Click the search bar and enter "up A"
+- tapOn:
+    id: "com.unplugged.store:id/search_apps_input"
+- inputText: "up A"
+- waitForAnimationToEnd
+- assertVisible: "Search Results for: \"up A\""
+
+# Step 3: Click the "X" button to clear the search input
+- tapOn:
+    id: "com.unplugged.store:id/search_apps_input"
+    point: "90%,50%"
+- waitForAnimationToEnd
+
+# Verify search is cleared (Start typing message should appear)
+- assertVisible: "Start typing to search…"
+
+# Step 4: Re-enter "up A" to confirm it works after clearing
+- tapOn:
+    id: "com.unplugged.store:id/search_apps_input"
+- inputText: "up A"
+- waitForAnimationToEnd
+- assertVisible: "Search Results for: \"up A\""
+
+# Go back from search
+- tapOn:
+    point: "10%,8%"
+- waitForAnimationToEnd
+
+- stopApp: com.unplugged.store
