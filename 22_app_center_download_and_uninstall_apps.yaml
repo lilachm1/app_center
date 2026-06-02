@@ -27,11 +27,12 @@ appId: com.unplugged.store
 - waitForAnimationToEnd
 - tapOn: "Continue"
 - waitForAnimationToEnd
-- tapOn:
-    id: "com.android.systemui:id/home"
-- swipe:
-    direction: UP
-- tapOn: "App Center"
+- stopApp: com.unplugged.store
+- waitForAnimationToEnd
+- launchApp:
+    appId: com.unplugged.store
+- waitForAnimationToEnd
+- tapOn: "Signal"
 - waitForAnimationToEnd
 
 # Step: Uninstall Signal
@@ -58,11 +59,12 @@ appId: com.unplugged.store
 - tapOn: "Open"
 - waitForAnimationToEnd
 - assertVisible: "Proton Mail"
-- tapOn:
-    id: "com.android.systemui:id/home"
-- swipe:
-    direction: UP
-- tapOn: "App Center"
+- stopApp: com.unplugged.store
+- waitForAnimationToEnd
+- launchApp:
+    appId: com.unplugged.store
+- waitForAnimationToEnd
+- tapOn: "Proton Mail"
 - waitForAnimationToEnd
 
 # Step: Uninstall Proton Mail
