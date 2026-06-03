@@ -29,11 +29,14 @@ appId: com.unplugged.store
     text: "LOGIN"
     index: 1
 - waitForAnimationToEnd
-- tapOn: "NO THANKS"
+- tapOn:
+    text: "NO THANKS"
+    optional: true
 - waitForAnimationToEnd
 - stopApp: com.unplugged.account
 
 # Step 2: Open App Center without login
+- stopApp: com.unplugged.messenger
 - launchApp:
     appId: com.unplugged.store
 - waitForAnimationToEnd
@@ -53,6 +56,10 @@ appId: com.unplugged.store
 - assertVisible: "Disconnected"
 - assertVisible: "Select VPN Site"
 - tapOn: "Disconnected"
+- waitForAnimationToEnd
+- tapOn:
+    text: "OK"
+    optional: true
 - waitForAnimationToEnd
 - assertVisible: "Connected"
 - tapOn: "Connected"

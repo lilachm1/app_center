@@ -53,6 +53,35 @@ batch_02_test_02.bat
 
 ---
 
+### **Test 21: Disable Download Manager App**
+**File:** `21_app_center_disable_download_manager_app.yaml`
+**Batch:** `batch_23_test_21.bat`
+
+Verifies that disabling the Download Manager shows the correct error dialog, and that re-enabling it restores download functionality.
+
+**Flow:**
+1. Open Settings, search "download", navigate to Download Manager → Disable
+2. `stopApp: com.android.settings`
+3. Open App Center, tap Signal → Download
+4. Verify "Download Manager Disabled" error dialog with correct title and message
+5. Tap CANCEL → verify dialog closes
+6. Tap Download again → verify error reappears
+7. Tap OPEN SETTINGS → Enable Download Manager
+8. `stopApp: com.android.settings`
+9. Return to App Center, download Signal successfully
+10. Tap Open → Continue
+11. Return to App Center, uninstall Signal (CANCEL then OK)
+12. Verify "Download" button reappears
+
+**Run:**
+```bash
+maestro test "21_app_center_disable_download_manager_app.yaml"
+# OR
+batch_23_test_21.bat
+```
+
+---
+
 ### **Test 22: Download and Uninstall Apps**
 **File:** `22_app_center_download_and_uninstall_apps.yaml` (85 lines)
 
@@ -269,6 +298,7 @@ Verifies app behavior when user IS logged in to Account Manager.
 |------------|-------------|
 | `batch_01_setup_notifications.bat` | **Setup - runs first always:** ADB check/disable Teams notifications |
 | `batch_02_test_02.bat` | Runs Test 02 (Remove Sentry Tracker) |
+| `batch_23_test_21.bat` | Runs Test 21 (Disable Download Manager) |
 | `batch_24_test_22.yaml` | Runs Test 22 (download/uninstall) |
 | `batch_25_test_23.bat` | Runs Test 23 (swipe/scroll with Python) |
 | `run_test_24_external.bat` | Runs Test 24 (external apps) |

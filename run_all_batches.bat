@@ -24,18 +24,24 @@ echo Starting from test: %START%
 if not "%DEVICE%"=="" echo Using device: %DEVICE%
 echo ==========================================
 echo.
-echo NOTE: Only tests 24-34 exist in this project.
-echo Tests 1-23 are in app_center_and_account_manager.
+echo NOTE: Tests 02, 21-31 exist in this project.
+echo Tests 1, 3-20 are in app_center_and_account_manager.
 echo ==========================================
 
 REM Setup: Always runs once before all batches
 call "%PROJECT_DIR%\batch_01_setup_notifications.bat"
 
 :batch2
-if %START% gtr 2 goto :batch24
+if %START% gtr 2 goto :batch23
 echo.
-echo [2/12] Test 02: Remove Sentry Tracker from App Center...
+echo [2/13] Test 02: Remove Sentry Tracker from App Center...
 call "%PROJECT_DIR%\batch_02_test_02.bat"
+
+:batch23
+if %START% gtr 23 goto :batch24
+echo.
+echo [3/13] Test 21: Disable Download Manager App...
+call "%PROJECT_DIR%\batch_23_test_21.bat"
 
 :batch24
 if %START% gtr 24 goto :batch25

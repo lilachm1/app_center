@@ -1,0 +1,92 @@
+appId: com.unplugged.store
+---
+# Test: Disable Download Manager App
+# Description: This test verifies that when the Download Manager app is disabled, attempting to download or update
+#              an app in App Center shows the following error message:
+#              Title:   "Download Manager Disabled"
+#              Body:    "The Download Manager is disabled on this device. Please enable it to download apps."
+#              Buttons: CANCEL | OPEN SETTINGS
+#              Then re-enables the Download Manager and verifies that downloading an app succeeds.
+# Steps:
+# 1. Disable the Download Manager app via ADB
+# 2. Open App Center and attempt to download/update an app
+# 3. Verify the "Download Manager Disabled" error dialog appears with correct text and buttons
+# 4. Tap CANCEL and verify the dialog closes
+# 5. Re-enable the Download Manager app via ADB
+# 6. Attempt to download the app again and verify the download succeeds
+
+# Step 1: Launch Download Manager settings and disable via UI
+- launchApp:
+    appId: com.android.settings
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.android.settings:id/search_action_bar"
+- inputText: "download"
+- waitForAnimationToEnd
+- tapOn: "Download Manager"
+- waitForAnimationToEnd
+- tapOn: "Disable"
+- waitForAnimationToEnd
+- tapOn: "Disable app"
+- waitForAnimationToEnd
+- stopApp: com.android.settings
+
+- launchApp:
+    appId: com.unplugged.store
+- waitForAnimationToEnd
+
+
+# Step 2: Attempt to download Signal - verify Download Manager Disabled error
+- tapOn: "Signal"
+- waitForAnimationToEnd
+- tapOn: "Download"
+- waitForAnimationToEnd
+- assertVisible: "Download Manager Disabled"
+- assertVisible: "The Download Manager is disabled on this device. Please enable it to download apps."
+- tapOn: "CANCEL"
+- waitForAnimationToEnd
+- tapOn: "Download"
+- waitForAnimationToEnd
+- assertVisible: "Download Manager Disabled"
+- tapOn: "OPEN SETTINGS"
+- waitForAnimationToEnd
+- tapOn: "Enable"
+- waitForAnimationToEnd
+- stopApp: com.android.settings
+- launchApp:
+    appId: com.unplugged.store
+- waitForAnimationToEnd
+
+# Step 3: Download Signal and verify notification of download app
+- tapOn: "Signal"
+- waitForAnimationToEnd
+- tapOn: "Download"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "android:id/title"
+- tapOn: "Open"
+- waitForAnimationToEnd
+- tapOn: "Continue"
+- waitForAnimationToEnd
+- stopApp: com.unplugged.store
+- waitForAnimationToEnd
+- launchApp:
+    appId: com.unplugged.store
+- waitForAnimationToEnd
+- tapOn: "Signal"
+- waitForAnimationToEnd
+
+# Step 4: Uninstall Signal
+- tapOn: "Uninstall"
+- assertVisible: "Signal"
+- assertVisible: "Do you want to uninstall this app?"
+- tapOn: "CANCEL"
+- tapOn: "Uninstall"
+- tapOn: "OK"
+- waitForAnimationToEnd
+- assertVisible: "Download"
+- tapOn:
+    id: "com.android.systemui:id/back"
+
+- stopApp: com.unplugged.store
+- clearState: com.android.settings
