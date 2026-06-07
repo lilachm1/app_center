@@ -97,37 +97,12 @@ appId: com.unplugged.store
 - assertVisible: "Cloud photos needs permission to preserve your photos"
 - stopApp: com.unplugged.photos
 
-# Step 7: Open UP Messenger - verify it redirect to login screen and perform log in
+# Step 7: Open UP Messenger - verify it log in already and redirect to main page
 - launchApp:
     appId: com.unplugged.messenger
 - waitForAnimationToEnd
-- assertVisible: "Register"
-# log in up messenger
-- tapOn: "Login"
-- tapOn: "Username"
-- inputText: "tstupl589"
-- tapOn: "Password"
-- inputText: "Lilach123!"
-- hideKeyboard
-- tapOn:
-    text: "LOGIN"
-    index: 1
-- waitForAnimationToEnd
-- tapOn: "NO THANKS"
-- waitForAnimationToEnd
-- assertVisible: "It's your conversation. Own it."
-- tapOn: "Get started"
-- waitForAnimationToEnd
-- assertVisible: "Welcome to UP Messenger,\ntstupl589."
-- tapOn: "Dismiss"
-- tapOn: "Profile picture of user tstupl589"
-- waitForAnimationToEnd
-- tapOn: "Sign out"
-- waitForAnimationToEnd
-- tapOn:
-    text: "SIGN OUT"
-    index: 1
-- waitForAnimationToEnd
+- assertVisible: "tstupl765"
+- assertVisible: "Encrypted message"
 - stopApp: com.unplugged.messenger
 
 # Step 8: Open UP Passwords - verify screen lock required
@@ -157,7 +132,8 @@ appId: com.unplugged.store
 - launchApp:
     appId: com.unplugged.messenger
 - waitForAnimationToEnd
-- assertVisible: "Login"
+- assertVisible: "tstupl765"
+- assertVisible: "Encrypted message"
 - stopApp: com.unplugged.messenger
 
 - launchApp:

@@ -16,7 +16,7 @@ appId: com.unplugged.store
 - inputText: "xyzabc123"
 - waitForAnimationToEnd
 - assertVisible: "Search Results for: \"xyzabc123\""
-- assertVisible: "Learn ABC123(Fun Learning)"
+- assertVisible: "Kids Learning: ABC, 123 & Fun"
 
 # Go back from search
 - tapOn:
@@ -46,7 +46,7 @@ appId: com.unplugged.store
 - inputText: "123"
 - waitForAnimationToEnd
 - assertVisible: "Search Results for: \"123\""
-- assertVisible: "12345 - Learn Counting"
+- assertVisible: "SmartThings"
 
 # Go back from search
 - tapOn:
