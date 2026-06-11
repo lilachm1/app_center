@@ -89,4 +89,10 @@ appId: com.unplugged.store
     id: "com.android.systemui:id/back"
 
 - stopApp: com.unplugged.store
-- clearState: com.android.settings
+- pressKey: Home
+- waitForAnimationToEnd
+- longPressOn: "Settings"
+- tapOn: "App Info"
+- tapOn: "Storage & cache"
+- tapOn: "CLEAR STORAGE"
+- tapOn: "DELETE"

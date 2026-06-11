@@ -78,4 +78,7 @@ appId: com.unplugged.store
 - waitForAnimationToEnd
 - assertVisible: "tstupl765"
 - assertVisible: "Encrypted message"
-- stopApp: com.unplugged.passwords
+- stopApp: com.unplugged.messenger
+
+
+

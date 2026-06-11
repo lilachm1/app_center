@@ -6,7 +6,7 @@ echo ====================================
 
 SET "PROJECT_DIR=C:\Automation\app_center_prod"
 SET "REPORT_FILE=%PROJECT_DIR%\test_report.txt"
-SET "YAML_FILE=%PROJECT_DIR%\31_account_manager__open_up_apps_no_login.yaml"
+SET "YAML_FILE=%PROJECT_DIR%\31_account_manager_open_up_apps_no_login.yaml"
 SET "LOG_BASE=C:\Users\LilachMor\.maestro\tests"
 
 call maestro test "%YAML_FILE%"
