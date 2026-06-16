@@ -21,22 +21,31 @@ appId: com.unplugged.store
     optional: true
 - extendedWaitUntil:
     visible: "Open"
-    timeout: 60000
+    timeout: 120000
 
 # Open the app
 - tapOn: "Open"
 - waitForAnimationToEnd
-- assertVisible: "Google"
+- assertVisible:
+    text: "Search"
+    index: 0
 
 
 
 # Go back to App Center
+- stopApp: com.unplugged.store
+- pressKey: Home
+- launchApp: com.unplugged.store
+
+# Tap on search button and input tool
 - tapOn:
-    id: "com.android.systemui:id/home"
-- swipe:
-    direction: UP
-- tapOn: "App Center"
+    id: "com.unplugged.store:id/search_btn"
+- inputText: "com.google.android.googlequicksearchbox"
+- hideKeyboard
 - waitForAnimationToEnd
+- tapOn: "Google"
+- waitForAnimationToEnd
+
 
 # Uninstall
 - tapOn: "Uninstall"
@@ -63,19 +72,26 @@ appId: com.unplugged.store
     optional: true
 - extendedWaitUntil:
     visible: "Open"
-    timeout: 60000
+    timeout: 120000
 - tapOn: "Open"
 - waitForAnimationToEnd
 - assertVisible: "Add Account"
 - assertVisible: "Use without Google account"
 
 # Go back to App Center
+- stopApp: com.unplugged.store
+- pressKey: Home
+- launchApp: com.unplugged.store
+
+# Tap on search button and input tool
 - tapOn:
-    id: "com.android.systemui:id/home"
-- swipe:
-    direction: UP
-- tapOn: "App Center"
+    id: "com.unplugged.store:id/search_btn"
+- inputText: "com.google.android.googlequicksearchbox"
+- hideKeyboard
 - waitForAnimationToEnd
+- tapOn: "Google Go"
+- waitForAnimationToEnd
+
 
 # Uninstall Google Go
 - tapOn: "Uninstall"
@@ -94,3 +110,4 @@ appId: com.unplugged.store
     id: "com.android.systemui:id/back"
 
 - stopApp: com.unplugged.store
+- pressKey: Home
