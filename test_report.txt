@@ -1,35 +1,10 @@
-FAILED  Test 02 - Remove Sentry Tracker from App Center 
-    Failed step : 09:40:40.702 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Assertion is false: "Finished", Index: 0 is visible
-    YAML line 28  : # Wait for scan to complete and verify all scanners finished
-PASSED  Test 21 - Disable Download Manager App 
-PASSED  Test 22 - Download and Uninstall Apps 
-PASSED  Test 23 - App Center Swipe/Scroll 
-FAILED  Test 24 - External Apps 
-    Failed step : 09:49:39.003 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Element not found: Text matching regex: Download
 PASSED  Test 25a - Search App Scenarios 1-6 
-PASSED  Test 25b - Search App Scenarios 8-13 
+FAILED  Test 25b - Search App Scenarios 8-13 
+    Failed step : 09:59:55.183 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Assertion is false: "Kids Learning: ABC, 123 & Fun" is visible
+    YAML line 19  : - assertVisible: "Kids Learning: ABC, 123 & Fun"
 PASSED  Test 26 - Search App X Button 
-FAILED  Test 27 - Your Apps 
-    Failed step : 09:57:02.286 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Assertion is false: "Passwords" is visible
-    YAML line 9  : # 3. Verify installed apps are displayed (UP Messenger, LibreOffice Viewer, Passwords)
+PASSED  Test 27 - Your Apps 
 PASSED  Test 28 - Get Support 
 PASSED  Test 29 - Request App 
-FAILED  Test 30 - Account Manager Close/Open UP Apps No Login 
-    Failed step : 10:01:15.450 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Assertion is false: "tstupl765" is visible
-    YAML line 79  : - assertVisible: "tstupl765"
-FAILED  Test 31 - Account Manager Open UP Apps No Login 
-    Failed step : 10:04:32.270 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Assertion is false: "tstupl765" is visible
-    YAML line 104  : - assertVisible: "tstupl765"
-FAILED  Test 24 - External Apps 
-    Failed step : 10:26:48.415 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: android:id/title is visible
-FAILED  Test 24 - External Apps 
-    Failed step : 10:39:25.502 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Assertion is false: "Google" is visible
-    YAML line 3  : # Test 24 Part 2: Download and uninstall external apps (Google, Google Go  )
-FAILED  Test 24 - External Apps 
-    Failed step : 10:53:46.515 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Assertion is false: "Google" is visible
-    YAML line 3  : # Test 24 Part 2: Download and uninstall external apps (Google, Google Go  )
-FAILED  Test 24 - External Apps 
-    Failed step : 10:57:12.397 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: android:id/title is visible
-FAILED  Test 24 - External Apps 
-    Failed step : 11:01:28.833 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: android:id/title is visible
-PASSED  Test 24 - External Apps 
+PASSED  Test 30 - Account Manager Close/Open UP Apps No Login 
+PASSED  Test 31 - Account Manager Open UP Apps No Login 

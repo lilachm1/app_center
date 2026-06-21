@@ -16,8 +16,10 @@ appId: com.unplugged.store
 # 6. Attempt to download the app again and verify the download succeeds
 
 # Step 1: Launch Download Manager settings and disable via UI
+- stopApp: com.android.settings.intelligence
 - launchApp:
     appId: com.android.settings
+    stopApp: true
 - waitForAnimationToEnd
 - tapOn:
     id: "com.android.settings:id/search_action_bar"
@@ -28,6 +30,10 @@ appId: com.unplugged.store
 - tapOn: "Disable"
 - waitForAnimationToEnd
 - tapOn: "Disable app"
+- waitForAnimationToEnd
+- pressKey: Back
+- waitForAnimationToEnd
+- pressKey: Back
 - waitForAnimationToEnd
 - stopApp: com.android.settings
 
@@ -51,6 +57,10 @@ appId: com.unplugged.store
 - tapOn: "OPEN SETTINGS"
 - waitForAnimationToEnd
 - tapOn: "Enable"
+- waitForAnimationToEnd
+- pressKey: Back
+- waitForAnimationToEnd
+- pressKey: Back
 - waitForAnimationToEnd
 - stopApp: com.android.settings
 - launchApp:
@@ -89,10 +99,5 @@ appId: com.unplugged.store
     id: "com.android.systemui:id/back"
 
 - stopApp: com.unplugged.store
-- pressKey: Home
-- waitForAnimationToEnd
-- longPressOn: "Settings"
-- tapOn: "App Info"
-- tapOn: "Storage & cache"
-- tapOn: "CLEAR STORAGE"
-- tapOn: "DELETE"
+- stopApp: com.android.settings
+- stopApp: com.android.settings.intelligence
