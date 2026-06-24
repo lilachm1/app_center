@@ -13,16 +13,36 @@ appId: com.unplugged.store
 
 - launchApp:
     appId: com.unplugged.store
+    stopApp: true
 - waitForAnimationToEnd
 
 
 # Step: Download Signal and verify notification of download app
 - tapOn: "Signal"
 - waitForAnimationToEnd
+# Clean up: uninstall Signal if already installed from a previous run
+- tapOn:
+    text: "Uninstall"
+    optional: true
+- tapOn:
+    text: "OK"
+    optional: true
+- waitForAnimationToEnd
 - tapOn: "Download"
+- waitForAnimationToEnd
+# Open notification shade to catch the download notification
+- swipe:
+    start: "50%, 2%"
+    end: "50%, 80%"
 - waitForAnimationToEnd
 - assertVisible:
     id: "android:id/title"
+# Close notification shade
+- pressKey: Back
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Open"
+    timeout: 300000
 - tapOn: "Open"
 - waitForAnimationToEnd
 - tapOn: "Continue"
@@ -50,12 +70,29 @@ appId: com.unplugged.store
 # Step: Download Proton Mail and verify notification of download app
 - tapOn: "Proton Mail"
 - waitForAnimationToEnd
+# Clean up: uninstall Proton Mail if already installed from a previous run
+- tapOn:
+    text: "Uninstall"
+    optional: true
+- tapOn:
+    text: "OK"
+    optional: true
+- waitForAnimationToEnd
 - tapOn: "Download"
+- waitForAnimationToEnd
+# Open notification shade to catch the download notification
+- swipe:
+    start: "50%, 2%"
+    end: "50%, 80%"
+- waitForAnimationToEnd
 - assertVisible:
     id: "android:id/title"
+# Close notification shade
+- pressKey: Back
+- waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Open"
-    timeout: 60000
+    timeout: 300000
 - tapOn: "Open"
 - waitForAnimationToEnd
 - assertVisible: "Proton Mail"
