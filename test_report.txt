@@ -1,10 +1,32 @@
+PASSED  Test 02 - Remove Sentry Tracker from App Center 
+FAILED  Test 21 - Disable Download Manager App 
+    Failed step : 09:23:20.126 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Element not found: Text matching regex: Download Manager
+PASSED  Test 22 - Download and Uninstall Apps 
+PASSED  Test 23 - App Center Swipe/Scroll 
+FAILED  Test 24 - External Apps 
+    Failed step : 09:30:12.460 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: android:id/title is visible
 PASSED  Test 25a - Search App Scenarios 1-6 
 FAILED  Test 25b - Search App Scenarios 8-13 
-    Failed step : 09:59:55.183 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Assertion is false: "Kids Learning: ABC, 123 & Fun" is visible
-    YAML line 19  : - assertVisible: "Kids Learning: ABC, 123 & Fun"
+    Failed step : 09:37:18.994 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Assertion is false: "Let's write Alphabet & Number" is visible
+    YAML line 19  : - assertVisible: "Let's write Alphabet & Number"
 PASSED  Test 26 - Search App X Button 
 PASSED  Test 27 - Your Apps 
 PASSED  Test 28 - Get Support 
 PASSED  Test 29 - Request App 
 PASSED  Test 30 - Account Manager Close/Open UP Apps No Login 
+FAILED  Test 31 - Account Manager Open UP Apps No Login 
+    Failed step : 09:45:41.478 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Assertion is false: "Cloud photos needs permission to preserve your photos" is visible
+    YAML line 97  : - assertVisible: "Cloud photos needs permission to preserve your photos"
+FAILED  Test 21 - Disable Download Manager App 
+    Failed step : 09:48:14.601 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Element not found: Text matching regex: Download Manager
+PASSED  Test 21 - Disable Download Manager App 
+PASSED  Test 25a - Search App Scenarios 1-6 
+FAILED  Test 25b - Search App Scenarios 8-13 
+    Failed step : 10:59:29.904 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Assertion is false: "Let's write Alphabet & Number" is visible
+    YAML line 19  : - assertVisible: "Let's write Alphabet & Number"
+FAILED  Test 25b - Search App Scenarios 8-13 
+    Failed step : 11:01:09.682 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Assertion is false: "Let's write Alphabet & Number" is visible
+    YAML line 19  : - assertVisible: "Let's write Alphabet & Number"
+PASSED  Test 25b - Search App Scenarios 8-13 
+PASSED  Test 25b - Search App Scenarios 8-13 
 PASSED  Test 31 - Account Manager Open UP Apps No Login 
